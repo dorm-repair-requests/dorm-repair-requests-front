@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DormFix</title>
+</head>
+<body>
+  <p>Loading...</p>
+  <script type="module">
+    import { homeUrl, loginUrl } from './js/auth.js';
+    import { getToken, getUser } from './js/api.js';
+    const user = getUser();
+    window.location.replace(getToken() && user ? homeUrl(user.role) : loginUrl());
+  </script>
+</body>
+</html>

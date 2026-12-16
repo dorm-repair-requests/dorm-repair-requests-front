@@ -1,0 +1,77 @@
+/* Shared colors, type, buttons, forms and badges (FE-33, section 7.1). */
+:root {
+  --ink: #1b2433;
+  --muted: #4b5563;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --line: #e2e6ee;
+  --primary: #1e40af;
+  --primary-soft: #dbeafe;
+  --danger: #b91c1c;
+
+  --status-submitted-bg: #e5e7eb; --status-submitted-fg: #374151;
+  --status-assigned-bg:  #dbeafe; --status-assigned-fg:  #1e3a8a;
+  --status-progress-bg:  #fde68a; --status-progress-fg:  #78350f;
+  --status-done-bg:      #bbf7d0; --status-done-fg:      #14532d;
+  --urgent-bg: #b91c1c; --urgent-fg: #ffffff;
+
+  --radius: 12px;
+  --font: 'Inter', system-ui, sans-serif;
+  --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 var(--font); color: var(--ink); background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-head); margin: 0; }
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* Buttons: at least 44px high (FE-140) */
+.btn { min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius);
+  background: var(--primary); color: #fff; font: 600 16px var(--font); cursor: pointer; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn-secondary { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-small { min-height: 44px; padding: 0 16px; }
+.btn-block { width: 100%; }
+
+/* Forms (FE-144) */
+.field { margin-bottom: 16px; }
+label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+.input { width: 100%; min-height: 48px; padding: 0 12px; font: 16px var(--font);
+  border: 1.5px solid #b8c0ce; border-radius: 10px; background: #fff; color: var(--ink); }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.help { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.error { margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--danger); }
+.error:empty { display: none; }
+
+/* Badges: text + color, never color alone */
+.badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge-grey  { background: var(--status-submitted-bg); color: var(--status-submitted-fg); }
+.badge-blue  { background: var(--status-assigned-bg);  color: var(--status-assigned-fg); }
+.badge-amber { background: var(--status-progress-bg);  color: var(--status-progress-fg); }
+.badge-green { background: var(--status-done-bg);      color: var(--status-done-fg); }
+.badge-red   { background: var(--urgent-bg);           color: var(--urgent-fg); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+
+/* Top bar */
+.topbar { display: flex; align-items: center; gap: 24px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { font: 700 20px var(--font-head); text-decoration: none; color: var(--ink); }
+.topbar nav { display: flex; gap: 20px; }
+.topbar nav a { padding: 12px 4px; text-decoration: none; color: var(--ink); font-weight: 600; }
+.topbar nav a[aria-current="page"] { color: var(--primary); box-shadow: inset 0 -3px var(--primary); }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.who { font-size: 14px; color: var(--muted); }
+.bell { position: relative; min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 22px; cursor: pointer; }
+.bell-badge { position: absolute; top: 2px; right: 0; background: var(--danger); color: #fff; font: 700 11px var(--font); border-radius: 99px; padding: 2px 6px; }
+
+/* Toasts */
+#toasts { position: fixed; left: 0; right: 0; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; z-index: 50; }
+.toast { background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 15px; }
+.toast-error { background: var(--danger); }
+
+/* Login page */
+.auth { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 420px; margin: 0 auto; padding: 24px; }
+.auth-logo { width: 56px; height: 56px; border-radius: 16px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font: 700 26px var(--font-head); }
+.auth h1 { font-size: 32px; margin: 20px 0 8px; }
+.auth .lead { margin: 0 0 28px; color: var(--muted); }
