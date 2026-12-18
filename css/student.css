@@ -1,0 +1,53 @@
+/* ===== student.css: styles for the student pages ===== */
+
+/* ----- New Request form ----- */
+.field { margin-bottom: 14px; }                          /* space between two form fields */
+.form-card { max-width: 640px; padding: 20px; }          /* the white form box */
+.type-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 6px; }  /* two choices side by side */
+.type-choice {
+  position: relative;                    /* lets the hidden radio button sit inside */
+  display: flex; align-items: center; gap: 12px;  /* icon and text in a row */
+  margin: 0; padding: 12px;              /* space around and inside */
+  border: 1.5px solid var(--line);       /* grey border */
+  border-radius: 10px;                   /* rounded corners */
+  background: #fff;                      /* white */
+  font-weight: 400;                      /* normal text (labels are bold by default) */
+  cursor: pointer;                       /* hand cursor */
+}
+.type-choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }  /* the real radio button is invisible but covers the box */
+.type-choice:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }  /* the chosen box turns blue */
+.type-choice:has(input:focus-visible) { outline: 3px solid #f59e0b; outline-offset: 2px; }   /* keyboard focus ring */
+.type-icon { width: 34px; height: 34px; flex: none; border-radius: 8px; background: var(--blue-soft); display: flex; align-items: center; justify-content: center; }  /* round icon box */
+.type-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }  /* icon style */
+.type-choice small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }  /* grey description */
+
+#desc-count { font-weight: 400; color: var(--muted); }   /* "(0/1000)" next to the label */
+
+.photo-drop {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;  /* icon above text */
+  margin: 0; padding: 22px;              /* space around and inside */
+  border: 1.5px dashed #c5d1ea;          /* dashed border */
+  border-radius: 10px;                   /* rounded corners */
+  color: var(--muted);                   /* grey text */
+  font-weight: 400; font-size: 12px;     /* small normal text */
+  text-align: center; cursor: pointer;   /* centered, hand cursor */
+}
+.photo-drop:has(input:focus-visible) { outline: 3px solid #f59e0b; outline-offset: 2px; }  /* keyboard focus ring */
+.photo-drop svg { width: 24px; height: 24px; fill: none; stroke: var(--blue); stroke-width: 2; }  /* picture icon */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }  /* hidden to the eye, still works with the keyboard */
+.photo-preview { display: flex; align-items: center; gap: 12px; margin-top: 10px; }  /* preview + Remove button */
+.photo-preview img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }  /* small preview picture */
+.form-actions { display: flex; gap: 10px; margin-top: 8px; }  /* Submit and Cancel side by side */
+
+/* ----- "Request Submitted!" screen ----- */
+.done-card { max-width: 420px; margin: 24px auto; padding: 32px 28px; text-align: center; }  /* small centered card */
+.done-check { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; background: #dcf5e7; display: flex; align-items: center; justify-content: center; }  /* green circle */
+.done-check svg { width: 28px; height: 28px; fill: none; stroke: #15803d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }  /* the tick */
+.done-card .subtitle { margin: 6px 0 2px; }              /* "Your Request ID" */
+.done-code { margin-bottom: 10px; font: 700 28px var(--font-title); color: var(--blue); }  /* big blue ID */
+.done-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }  /* two buttons in a column */
+
+@media (max-width: 800px) {              /* on a phone */
+  .type-choices { grid-template-columns: 1fr; }          /* choices stack */
+  .form-actions { flex-direction: column; }              /* buttons stack */
+}
