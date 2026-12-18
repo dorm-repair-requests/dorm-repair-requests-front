@@ -1,0 +1,81 @@
+/* ===== app.css: the frame around every page (sidebar on the left, top bar on top) ===== */
+
+.shell { display: flex; min-height: 100vh; }   /* sidebar and content sit side by side */
+
+/* ----- Sidebar ----- */
+.sidebar {
+  width: 200px;                          /* sidebar width */
+  flex: none;                            /* never shrink */
+  position: sticky;                      /* stays in place when the page scrolls */
+  top: 0;                                /* stick to the top */
+  height: 100vh;                         /* full screen height */
+  display: flex;                         /* stack the parts top to bottom */
+  flex-direction: column;                /* vertical stack */
+  padding: 20px 12px;                    /* space inside the sidebar */
+  color: #fff;                           /* white text */
+  background: linear-gradient(180deg, #0f2a5c, #16397d);  /* dark blue gradient */
+}
+.logo { text-align: center; margin-bottom: 24px; }       /* logo block at the top */
+.logo svg { width: 36px; height: 36px; stroke: #4d8bff; fill: none; stroke-width: 2; }  /* house icon */
+.logo-name { font: 700 20px var(--font-title); }         /* "DormFix" */
+.logo-tag { font-size: 10px; opacity: 0.7; }             /* "Fix it. Live better." */
+
+.menu { display: flex; flex-direction: column; gap: 6px; }   /* menu links in a column */
+.menu a {
+  position: relative;                    /* lets the count badge sit inside the link */
+  display: flex;                         /* icon and text in a row */
+  align-items: center;                   /* line them up */
+  gap: 10px;                             /* space between icon and text */
+  padding: 10px 12px;                    /* space inside each link */
+  border-radius: 8px;                    /* rounded corners */
+  color: #fff;                           /* white text */
+  text-decoration: none;                 /* no underline */
+  font-size: 13px;                       /* link text size */
+}
+.menu a:hover { background: rgba(255, 255, 255, 0.1); }  /* light highlight on hover */
+.menu a.active { background: var(--blue); }              /* the page you are on */
+.menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }  /* icon style */
+.count { margin-left: auto; padding: 1px 7px; border-radius: 99px; background: var(--red); font-size: 10px; font-weight: 700; }  /* red number next to Notifications */
+.sidebar-footer { margin-top: auto; font-size: 10px; opacity: 0.7; text-align: center; }  /* copyright at the bottom */
+
+/* ----- Right side: top bar + page ----- */
+.content { flex: 1; min-width: 0; }      /* takes the rest of the width */
+.topbar {
+  position: sticky; top: 0; z-index: 10; /* stays visible when scrolling */
+  display: flex; align-items: center; gap: 16px;  /* search, bell, user in a row */
+  padding: 10px 24px;                    /* space inside the bar */
+  background: #fff;                      /* white bar */
+}
+.search { position: relative; flex: 1; max-width: 520px; }   /* search box area */
+.search svg { position: absolute; left: 12px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 2; }  /* magnifier inside the box */
+.search input { width: 100%; height: 36px; padding: 0 12px 0 34px; border: 0; border-radius: 8px; background: var(--blue-soft); font: 12px var(--font-body); }  /* light blue box */
+.bell { margin-left: auto; display: flex; padding: 6px; color: var(--navy); }  /* bell pushes to the right */
+.bell svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }  /* bell icon */
+.user { display: flex; align-items: center; gap: 10px; }     /* avatar + name */
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: #c9d9fb; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }  /* round initials */
+.user-name { font-size: 12px; font-weight: 600; }            /* name */
+.user-role { font-size: 10px; color: var(--muted); }         /* role under the name */
+
+#page { padding: 28px 24px; }            /* space around each page's content */
+
+/* ----- Profile page ----- */
+.profile-card { max-width: 380px; }      /* narrow card */
+.profile-card dl { margin: 0 0 8px; }    /* remove the default gap around the list */
+.profile-row { display: flex; justify-content: space-between; padding: 6px 0; }  /* label left, value right */
+.profile-row dt { color: var(--muted); } /* label color */
+.profile-row dd { margin: 0; font-weight: 600; }   /* value is bold */
+.profile-card .btn { margin-top: 12px; } /* space above the Log Out button */
+
+/* ----- Phone: the sidebar becomes a bar at the bottom ----- */
+@media (max-width: 800px) {              /* these rules only apply on screens narrower than 800px */
+  .shell { flex-direction: column; }     /* stack instead of side by side */
+  .sidebar { position: fixed; top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 64px; padding: 0; flex-direction: row; z-index: 20; }  /* bar at the bottom */
+  .logo, .sidebar-footer { display: none; }   /* hide the logo and copyright */
+  .menu { flex-direction: row; width: 100%; gap: 0; }   /* links in a row */
+  .menu a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 0; border-radius: 0; font-size: 10px; }  /* icon above text */
+  .count { position: absolute; top: 4px; right: 14px; margin: 0; }   /* number sits on the icon */
+  .content { padding-bottom: 72px; }     /* keep content above the bottom bar */
+  .search, .user-text { display: none; } /* too small for the phone */
+  .topbar { padding: 10px 16px; }        /* less space in the top bar */
+  #page { padding: 20px 16px; }          /* less space around the content */
+}
