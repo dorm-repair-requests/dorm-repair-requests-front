@@ -1,77 +1,98 @@
-/* Shared colors, type, buttons, forms and badges (FE-33, section 7.1). */
-:root {
-  --ink: #1b2433;
-  --muted: #4b5563;
-  --bg: #f4f6fa;
-  --surface: #ffffff;
-  --line: #e2e6ee;
-  --primary: #1e40af;
-  --primary-soft: #dbeafe;
-  --danger: #b91c1c;
+/* ===== base.css: colors, fonts, buttons, forms and badges used on every page ===== */
 
-  --status-submitted-bg: #e5e7eb; --status-submitted-fg: #374151;
-  --status-assigned-bg:  #dbeafe; --status-assigned-fg:  #1e3a8a;
-  --status-progress-bg:  #fde68a; --status-progress-fg:  #78350f;
-  --status-done-bg:      #bbf7d0; --status-done-fg:      #14532d;
-  --urgent-bg: #b91c1c; --urgent-fg: #ffffff;
-
-  --radius: 12px;
-  --font: 'Inter', system-ui, sans-serif;
-  --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+:root {                                  /* :root = variables that every page can use */
+  --navy: #10224f;                       /* dark blue for headings and text */
+  --blue: #1d4fd8;                       /* main color: buttons, active menu item */
+  --blue-soft: #e8effd;                  /* light blue: search box, avatar */
+  --page-bg: #f0f5ff;                    /* light blue page background */
+  --line: #e3e9f5;                       /* thin border color */
+  --muted: #5b6b8c;                      /* grey-blue color for small text */
+  --red: #dc2626;                        /* errors and the notification count */
+  --font-body: 'Inter', sans-serif;      /* font for normal text */
+  --font-title: 'Poppins', sans-serif;   /* font for titles */
 }
-* { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 var(--font); color: var(--ink); background: var(--bg); }
-h1, h2, h3 { font-family: var(--font-head); margin: 0; }
-a { color: var(--primary); }
-:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
-[hidden] { display: none !important; }
 
-/* Buttons: at least 44px high (FE-140) */
-.btn { min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius);
-  background: var(--primary); color: #fff; font: 600 16px var(--font); cursor: pointer; }
-.btn:disabled { opacity: .6; cursor: not-allowed; }
-.btn-secondary { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
-.btn-small { min-height: 44px; padding: 0 16px; }
-.btn-block { width: 100%; }
+* { box-sizing: border-box; }            /* width includes padding, so sizes are easier to predict */
 
-/* Forms (FE-144) */
-.field { margin-bottom: 16px; }
-label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
-.input { width: 100%; min-height: 48px; padding: 0 12px; font: 16px var(--font);
-  border: 1.5px solid #b8c0ce; border-radius: 10px; background: #fff; color: var(--ink); }
-.input[aria-invalid="true"] { border-color: var(--danger); }
-.help { margin-top: 4px; font-size: 13px; color: var(--muted); }
-.error { margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--danger); }
-.error:empty { display: none; }
+body {
+  margin: 0;                             /* remove the default white edge */
+  font-family: var(--font-body);         /* use the Inter font */
+  font-size: 14px;                       /* normal text size */
+  color: var(--navy);                    /* normal text color */
+  background: var(--page-bg);            /* light blue background */
+}
 
-/* Badges: text + color, never color alone */
-.badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-.badge-grey  { background: var(--status-submitted-bg); color: var(--status-submitted-fg); }
-.badge-blue  { background: var(--status-assigned-bg);  color: var(--status-assigned-fg); }
-.badge-amber { background: var(--status-progress-bg);  color: var(--status-progress-fg); }
-.badge-green { background: var(--status-done-bg);      color: var(--status-done-fg); }
-.badge-red   { background: var(--urgent-bg);           color: var(--urgent-fg); }
+h1, h2, h3 {
+  font-family: var(--font-title);        /* titles use the Poppins font */
+  margin: 0;                             /* we set spacing ourselves */
+}
+h1 { font-size: 26px; }                  /* page title size */
+.subtitle { margin: 4px 0 20px; color: var(--muted); }  /* grey line under a page title */
 
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+a { color: var(--blue); }                /* links are blue */
+[hidden] { display: none !important; }   /* the "hidden" attribute always hides an element */
 
-/* Top bar */
-.topbar { display: flex; align-items: center; gap: 24px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.brand { font: 700 20px var(--font-head); text-decoration: none; color: var(--ink); }
-.topbar nav { display: flex; gap: 20px; }
-.topbar nav a { padding: 12px 4px; text-decoration: none; color: var(--ink); font-weight: 600; }
-.topbar nav a[aria-current="page"] { color: var(--primary); box-shadow: inset 0 -3px var(--primary); }
-.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
-.who { font-size: 14px; color: var(--muted); }
-.bell { position: relative; min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 22px; cursor: pointer; }
-.bell-badge { position: absolute; top: 2px; right: 0; background: var(--danger); color: #fff; font: 700 11px var(--font); border-radius: 99px; padding: 2px 6px; }
+/* ----- White cards ----- */
+.card {
+  background: #fff;                      /* white box */
+  border-radius: 12px;                   /* rounded corners */
+  padding: 16px;                         /* space inside the box */
+  box-shadow: 0 1px 4px rgba(16, 34, 79, 0.08);  /* very light shadow */
+}
 
-/* Toasts */
-#toasts { position: fixed; left: 0; right: 0; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; z-index: 50; }
-.toast { background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 15px; }
-.toast-error { background: var(--danger); }
+/* ----- Buttons ----- */
+.btn {
+  min-height: 40px;                      /* tall enough to tap on a phone */
+  padding: 0 18px;                       /* space left and right of the text */
+  border: 1.5px solid var(--blue);       /* blue outline */
+  border-radius: 8px;                    /* rounded corners */
+  background: var(--blue);               /* filled blue button */
+  color: #fff;                           /* white text */
+  font: 600 14px var(--font-body);       /* bold text */
+  cursor: pointer;                       /* hand cursor on hover */
+  display: inline-flex;                  /* lets us center the text */
+  align-items: center;                   /* center text up/down */
+  justify-content: center;               /* center text left/right */
+  text-decoration: none;                 /* for buttons that are links */
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }   /* grey look while sending */
+.btn-outline { background: #fff; color: var(--blue); } /* white button with blue text */
+.btn-block { width: 100%; }              /* button as wide as its box */
 
-/* Login page */
-.auth { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 420px; margin: 0 auto; padding: 24px; }
-.auth-logo { width: 56px; height: 56px; border-radius: 16px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font: 700 26px var(--font-head); }
-.auth h1 { font-size: 32px; margin: 20px 0 8px; }
-.auth .lead { margin: 0 0 28px; color: var(--muted); }
+/* ----- Form fields ----- */
+label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; }  /* label above a field */
+.input {
+  width: 100%;                           /* field fills the box */
+  min-height: 40px;                      /* comfortable height */
+  padding: 0 12px;                       /* space inside the field */
+  border: 1.5px solid var(--line);       /* light border */
+  border-radius: 8px;                    /* rounded corners */
+  font: 14px var(--font-body);           /* same font as the page */
+  color: var(--navy);                    /* text color */
+  background: #fff;                      /* white field */
+}
+textarea.input { padding: 10px 12px; min-height: 110px; resize: vertical; }  /* big text box */
+.input[aria-invalid="true"] { border-color: var(--red); }   /* red border when there is an error */
+.help { margin-top: 4px; font-size: 12px; color: var(--muted); }  /* small grey hint */
+.error { margin-top: 4px; font-size: 12px; color: var(--red); }   /* small red error message */
+.error:empty { display: none; }          /* no empty gap when there is no error */
+
+/* ----- Status badges (same colors as the Figma design) ----- */
+.badge {
+  display: inline-block;                 /* a small pill */
+  padding: 3px 10px;                     /* space inside the pill */
+  border-radius: 99px;                   /* fully rounded */
+  font-size: 11px;                       /* small text */
+  font-weight: 600;                      /* bold text */
+  white-space: nowrap;                   /* keep the text on one line */
+}
+.badge-grey  { background: #ede4fb; color: #6d3fc0; }   /* Submitted (purple) */
+.badge-blue  { background: #dce8fd; color: #1d4fd8; }   /* Assigned (blue) */
+.badge-amber { background: #fef0d5; color: #b45309; }   /* In Progress (orange) */
+.badge-green { background: #dcf5e7; color: #15803d; }   /* Done (green) */
+.badge-red   { background: #fde4e4; color: #c0392b; }   /* Urgent (red) */
+
+/* ----- Small message at the bottom of the screen ----- */
+#toasts { position: fixed; left: 0; right: 0; bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; z-index: 50; }
+.toast { background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; }
+.toast-error { background: var(--red); }
