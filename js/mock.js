@@ -1,8 +1,8 @@
 // Sample responses so the front-end can be built before the back-end is ready.
 const USERS = {
-  'sophea.chan': { id: 1, name: 'Sophea Chan', role: 'student', roomNumber: 'B-204' },
-  'chenda.lim': { id: 2, name: 'Chenda Lim', role: 'manager' },
-  'vuthy.sok': { id: 3, name: 'Vuthy Sok', role: 'technician' },
+  'sophea.chan': { id: 1, login: 'sophea.chan', name: 'Sophea Chan', role: 'student', roomNumber: 'B-204' },  // student: now has a login name
+  'chenda.lim': { id: 2, login: 'chenda.lim', name: 'Chenda Lim', role: 'manager' },                        // manager: now has a login name
+  'vuthy.sok': { id: 3, login: 'vuthy.sok', name: 'Vuthy Sok', role: 'technician' },                        // technician: now has a login name
 };
 const PASSWORD = 'password1';
 
@@ -42,7 +42,7 @@ export async function mockRequest(path, method, body, token) {
     return { items: list.slice((page - 1) * limit, page * limit), total: list.length, page, limit };
   }
   if (path === '/requests' && method === 'POST') {
-    return { id: 12, code: 'DF-0012', status: 'Submitted', createdAt: new Date().toISOString() };
+        return { id: 248, code: 'REQ-0248', status: 'Submitted', createdAt: new Date().toISOString() };  // a test answer: the new request's ID and status
   }
   throw fail(404, 'NOT_FOUND', 'Not found.');
 }
