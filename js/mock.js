@@ -27,15 +27,13 @@ const REQUESTS = [
     technician: { name: 'Vanna Kim' }, createdAt: '2026-12-09T04:20:00Z', confirmedByStudent: true },
 ];
 
-// Extra details for the request page (description, estimated time, history).
+// Extra details for the request page (built later).
 const DETAILS = {
   246: { description: 'The ceiling light flickers and turns off.', estimatedAt: '2026-12-13T10:00:00Z',
     history: [ { status: 'Done', by: 'Dara Sok', at: '2026-12-13T10:20:00Z' }, { status: 'In progress', by: 'Dara Sok', at: '2026-12-13T09:00:00Z' }, { status: 'Assigned', by: 'Sophea Lim', at: '2026-12-13T08:40:00Z' }, { status: 'Submitted', by: 'Sophea Chan', at: '2026-12-13T08:15:00Z' } ] },
   247: { description: 'Water is leaking from the pipe under the sink.', estimatedAt: '2026-12-14T07:00:00Z',
     history: [ { status: 'In progress', by: 'Dara Sok', at: '2026-12-14T04:00:00Z' }, { status: 'Assigned', by: 'Sophea Lim', at: '2026-12-14T03:45:00Z' }, { status: 'Submitted', by: 'Sophea Chan', at: '2026-12-14T03:30:00Z' } ] },
 };
-
-// Chat messages for each request.
 const MESSAGES = {
   247: [ { id: 1, text: 'I will bring a new valve.', createdAt: '2026-12-14T04:05:00Z', sender: { id: 3, name: 'Dara Sok', role: 'Technician' } } ],
 };
@@ -76,8 +74,8 @@ export async function mockRequest(path, method, body, token) {
     return { id: 248, code: 'REQ-0248', status: 'Submitted', createdAt: new Date().toISOString() };
   }
 
-  // One request, its messages, confirm, reopen: /requests/247, /requests/247/messages ...
-  const match = path.match(/^\/requests\/(\d+)(?:\/(messages|confirm|reopen))?$/);
+  // One request, its messages, confirm, reopen, rating: /requests/247, /requests/247/messages ...
+  const match = path.match(/^\/requests\/(\d+)(?:\/(messages|confirm|reopen|rating))?$/);
   if (match) {
     const id = Number(match[1]);
     const request = REQUESTS.find((r) => r.id === id);
@@ -90,7 +88,14 @@ export async function mockRequest(path, method, body, token) {
       return { ok: true };
     }
     if (match[2] === 'confirm' && method === 'POST') { request.confirmedByStudent = true; return { ok: true }; }
-    if (match[2] === 'reopen' && method === 'POST') { request.status = 'In progress'; request.confirmedByStudent = false; return { ok: true }; }
+    if (match[2] === 'reopen' && method === 'POST') {
+      request.status = 'Assigned'; request.reopened = true; request.confirmedByStudent = false;   // back on the open list
+      DETAILS[id] = DETAILS[id] || {};
+      DETAILS[id].history = DETAILS[id].history || [{ status: 'Submitted', by: 'Sophea Chan', at: request.createdAt }];
+      DETAILS[id].history.unshift({ status: 'Reopened', by: 'Sophea Chan', at: new Date().toISOString() });
+      return { ok: true };
+    }
+    if (match[2] === 'rating' && method === 'POST') { request.rating = { stars: body.stars, comment: body.comment }; return { ok: true }; }
   }
 
   throw fail(404, 'NOT_FOUND', 'Not found.');

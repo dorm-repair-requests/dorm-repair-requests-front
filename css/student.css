@@ -511,3 +511,71 @@ table.requests {
 
   /* one column */
 }
+
+/* ----- Confirm, reopen and rating cards ----- */
+#actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* the cards above the chat */
+#actions:empty {
+  display: none;
+}
+
+/* no gap when there are no cards */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* two buttons in a column */
+.btn-green {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+/* the green "Confirm Repair" button */
+.notice {
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+
+/* the yellow "Request reopened" box */
+.stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+/* five stars in a row */
+.star {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #d1d5db;
+  cursor: pointer;
+}
+
+/* an empty (grey) star */
+.star.on {
+  color: #f5a623;
+}
+
+/* a chosen (gold) star */
+.rated {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: #f5a623;
+}
+
+/* the saved rating */
+#actions .input {
+  margin-bottom: 10px;
+}
+
+/* space under the comment box */
