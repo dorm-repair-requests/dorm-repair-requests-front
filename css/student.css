@@ -1,76 +1,513 @@
 /* ===== student.css: styles for the student pages ===== */
 
 /* ----- New Request form ----- */
-.field { margin-bottom: 14px; }                          /* space between two form fields */
-.form-card { max-width: 640px; padding: 20px; }          /* the white form box */
-.type-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 6px; }  /* two choices side by side */
-.type-choice {
-  position: relative;                    /* lets the hidden radio button sit inside */
-  display: flex; align-items: center; gap: 12px;  /* icon and text in a row */
-  margin: 0; padding: 12px;              /* space around and inside */
-  border: 1.5px solid var(--line);       /* grey border */
-  border-radius: 10px;                   /* rounded corners */
-  background: #fff;                      /* white */
-  font-weight: 400;                      /* normal text (labels are bold by default) */
-  cursor: pointer;                       /* hand cursor */
+.field {
+  margin-bottom: 14px;
 }
-.type-choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }  /* the real radio button is invisible but covers the box */
-.type-choice:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }  /* the chosen box turns blue */
-.type-choice:has(input:focus-visible) { outline: 3px solid #f59e0b; outline-offset: 2px; }   /* keyboard focus ring */
-.type-icon { width: 34px; height: 34px; flex: none; border-radius: 8px; background: var(--blue-soft); display: flex; align-items: center; justify-content: center; }  /* round icon box */
-.type-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }  /* icon style */
-.type-choice small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }  /* grey description */
 
-#desc-count { font-weight: 400; color: var(--muted); }   /* "(0/1000)" next to the label */
+/* space between two form fields */
+
+.form-card {
+  max-width: 640px;
+  padding: 20px;
+}
+
+/* the white form box */
+.type-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+/* two choices side by side */
+.type-choice {
+  position: relative;
+  /* lets the hidden radio button sit inside */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* icon and text in a row */
+  margin: 0;
+  padding: 12px;
+  /* space around and inside */
+  border: 1.5px solid var(--line);
+  /* grey border */
+  border-radius: 10px;
+  /* rounded corners */
+  background: #fff;
+  /* white */
+  font-weight: 400;
+  /* normal text (labels are bold by default) */
+  cursor: pointer;
+  /* hand cursor */
+}
+
+.type-choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* the real radio button is invisible but covers the box */
+.type-choice:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+/* the chosen box turns blue */
+.type-choice:has(input:focus-visible) {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* keyboard focus ring */
+.type-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* round icon box */
+.type-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* icon style */
+.type-choice small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* grey description */
+
+#desc-count {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* "(0/1000)" next to the label */
 
 .photo-drop {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;  /* icon above text */
-  margin: 0; padding: 22px;              /* space around and inside */
-  border: 1.5px dashed #c5d1ea;          /* dashed border */
-  border-radius: 10px;                   /* rounded corners */
-  color: var(--muted);                   /* grey text */
-  font-weight: 400; font-size: 12px;     /* small normal text */
-  text-align: center; cursor: pointer;   /* centered, hand cursor */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  /* icon above text */
+  margin: 0;
+  padding: 22px;
+  /* space around and inside */
+  border: 1.5px dashed #c5d1ea;
+  /* dashed border */
+  border-radius: 10px;
+  /* rounded corners */
+  color: var(--muted);
+  /* grey text */
+  font-weight: 400;
+  font-size: 12px;
+  /* small normal text */
+  text-align: center;
+  cursor: pointer;
+  /* centered, hand cursor */
 }
-.photo-drop:has(input:focus-visible) { outline: 3px solid #f59e0b; outline-offset: 2px; }  /* keyboard focus ring */
-.photo-drop svg { width: 24px; height: 24px; fill: none; stroke: var(--blue); stroke-width: 2; }  /* picture icon */
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }  /* hidden to the eye, still works with the keyboard */
-.photo-preview { display: flex; align-items: center; gap: 12px; margin-top: 10px; }  /* preview + Remove button */
-.photo-preview img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }  /* small preview picture */
-.form-actions { display: flex; gap: 10px; margin-top: 8px; }  /* Submit and Cancel side by side */
+
+.photo-drop:has(input:focus-visible) {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* keyboard focus ring */
+.photo-drop svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+
+/* picture icon */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* hidden to the eye, still works with the keyboard */
+.photo-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* preview + Remove button */
+.photo-preview img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* small preview picture */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Submit and Cancel side by side */
 
 /* ----- "Request Submitted!" screen ----- */
-.done-card { max-width: 420px; margin: 24px auto; padding: 32px 28px; text-align: center; }  /* small centered card */
-.done-check { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; background: #dcf5e7; display: flex; align-items: center; justify-content: center; }  /* green circle */
-.done-check svg { width: 28px; height: 28px; fill: none; stroke: #15803d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }  /* the tick */
-.done-card .subtitle { margin: 6px 0 2px; }              /* "Your Request ID" */
-.done-code { margin-bottom: 10px; font: 700 28px var(--font-title); color: var(--blue); }  /* big blue ID */
-.done-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }  /* two buttons in a column */
+.done-card {
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 32px 28px;
+  text-align: center;
+}
 
-@media (max-width: 800px) {              /* on a phone */
-  .type-choices { grid-template-columns: 1fr; }          /* choices stack */
-  .form-actions { flex-direction: column; }              /* buttons stack */
+/* small centered card */
+.done-check {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #dcf5e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* green circle */
+.done-check svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #15803d;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the tick */
+.done-card .subtitle {
+  margin: 6px 0 2px;
+}
+
+/* "Your Request ID" */
+.done-code {
+  margin-bottom: 10px;
+  font: 700 28px var(--font-title);
+  color: var(--blue);
+}
+
+/* big blue ID */
+.done-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* two buttons in a column */
+
+@media (max-width: 800px) {
+
+  /* on a phone */
+  .type-choices {
+    grid-template-columns: 1fr;
+  }
+
+  /* choices stack */
+  .form-actions {
+    flex-direction: column;
+  }
+
+  /* buttons stack */
 }
 
 /* ----- My Requests table ----- */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }   /* the filter buttons in a row */
-.chip { min-height: 32px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--navy); font: 600 12px var(--font-body); cursor: pointer; }  /* a white filter button */
-.chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }  /* the chosen filter is blue */
-.table-card { padding: 0; overflow: hidden; }            /* the box has no padding; the table fills it */
-.table-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }  /* title left, button right */
-.table-head h2 { font-size: 15px; }                      /* "All My Requests" */
-.table-wrap { overflow-x: auto; }                        /* the table scrolls sideways on a small screen */
-table.requests { width: 100%; min-width: 640px; border-collapse: collapse; }  /* the table itself */
-.requests th { padding: 10px 16px; background: #eef3fd; color: var(--muted); font-size: 11px; font-weight: 600; text-align: left; }  /* the grey-blue heading row */
-.requests td { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 12px; }   /* one cell */
-.req-code { font-weight: 600; }                          /* the #REQ-0247 text is bold */
-.issue { display: flex; align-items: center; gap: 10px; }   /* icon next to the issue name */
-.issue-icon { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--blue-soft); display: flex; align-items: center; justify-content: center; }  /* round icon */
-.issue-icon.electrical { background: #dcf5e7; }          /* electrical = green circle */
-.issue-icon svg { width: 14px; height: 14px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }  /* icon style */
-.issue-icon.electrical svg { stroke: #15803d; }          /* electrical icon is green */
-.btn-small { min-height: 30px; padding: 0 12px; font-size: 12px; gap: 6px; }  /* a small button */
-.btn-small svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }  /* the eye icon */
-.state { padding: 28px 16px; text-align: center; color: var(--muted); }   /* "Loading..." and empty messages */
-.state .btn { margin-top: 10px; }                        /* space above a button in a message */
-#more { display: flex; margin: 14px auto 0; }            /* the Load more button, centered */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* the filter buttons in a row */
+.chip {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font: 600 12px var(--font-body);
+  cursor: pointer;
+}
+
+/* a white filter button */
+.chip[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+/* the chosen filter is blue */
+.table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* the box has no padding; the table fills it */
+.table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+/* title left, button right */
+.table-head h2 {
+  font-size: 15px;
+}
+
+/* "All My Requests" */
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* the table scrolls sideways on a small screen */
+table.requests {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+/* the table itself */
+.requests th {
+  padding: 10px 16px;
+  background: #eef3fd;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* the grey-blue heading row */
+.requests td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+/* one cell */
+.req-code {
+  font-weight: 600;
+}
+
+/* the #REQ-0247 text is bold */
+.issue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* icon next to the issue name */
+.issue-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* round icon */
+.issue-icon.electrical {
+  background: #dcf5e7;
+}
+
+/* electrical = green circle */
+.issue-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* icon style */
+.issue-icon.electrical svg {
+  stroke: #15803d;
+}
+
+/* electrical icon is green */
+.btn-small {
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+  gap: 6px;
+}
+
+/* a small button */
+.btn-small svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* the eye icon */
+.state {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* "Loading..." and empty messages */
+.state .btn {
+  margin-top: 10px;
+}
+
+/* space above a button in a message */
+#more {
+  display: flex;
+  margin: 14px auto 0;
+}
+
+/* the Load more button, centered */
+
+/* ----- Request detail page ----- */
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* "Back to My Requests" link */
+.badges {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+/* status badges under the title */
+.progress {
+  margin-bottom: 16px;
+}
+
+/* the box with the four steps */
+.bars {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* four steps in a row */
+.bar {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* one step */
+.bar-line {
+  display: block;
+  height: 4px;
+  margin-bottom: 6px;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+/* grey line */
+.bar.on .bar-line {
+  background: var(--blue);
+}
+
+/* finished steps are blue */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* left column wide, right column 340px */
+.detail-left,
+.detail-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* cards stacked */
+.card h2 {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* card titles */
+.meta-line {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* small grey lines */
+.req-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+/* the problem photo */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* history lines */
+
+@media (max-width: 800px) {
+
+  /* on a phone */
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* one column */
+}
