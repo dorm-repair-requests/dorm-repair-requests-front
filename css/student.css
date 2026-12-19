@@ -51,3 +51,26 @@
   .type-choices { grid-template-columns: 1fr; }          /* choices stack */
   .form-actions { flex-direction: column; }              /* buttons stack */
 }
+
+/* ----- My Requests table ----- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }   /* the filter buttons in a row */
+.chip { min-height: 32px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--navy); font: 600 12px var(--font-body); cursor: pointer; }  /* a white filter button */
+.chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }  /* the chosen filter is blue */
+.table-card { padding: 0; overflow: hidden; }            /* the box has no padding; the table fills it */
+.table-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }  /* title left, button right */
+.table-head h2 { font-size: 15px; }                      /* "All My Requests" */
+.table-wrap { overflow-x: auto; }                        /* the table scrolls sideways on a small screen */
+table.requests { width: 100%; min-width: 640px; border-collapse: collapse; }  /* the table itself */
+.requests th { padding: 10px 16px; background: #eef3fd; color: var(--muted); font-size: 11px; font-weight: 600; text-align: left; }  /* the grey-blue heading row */
+.requests td { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 12px; }   /* one cell */
+.req-code { font-weight: 600; }                          /* the #REQ-0247 text is bold */
+.issue { display: flex; align-items: center; gap: 10px; }   /* icon next to the issue name */
+.issue-icon { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--blue-soft); display: flex; align-items: center; justify-content: center; }  /* round icon */
+.issue-icon.electrical { background: #dcf5e7; }          /* electrical = green circle */
+.issue-icon svg { width: 14px; height: 14px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }  /* icon style */
+.issue-icon.electrical svg { stroke: #15803d; }          /* electrical icon is green */
+.btn-small { min-height: 30px; padding: 0 12px; font-size: 12px; gap: 6px; }  /* a small button */
+.btn-small svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }  /* the eye icon */
+.state { padding: 28px 16px; text-align: center; color: var(--muted); }   /* "Loading..." and empty messages */
+.state .btn { margin-top: 10px; }                        /* space above a button in a message */
+#more { display: flex; margin: 14px auto 0; }            /* the Load more button, centered */
