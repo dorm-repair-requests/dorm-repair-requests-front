@@ -1,0 +1,39 @@
+<!DOCTYPE html>                                  <!-- tells the browser this is a modern HTML page -->
+<html lang="en">                                 <!-- the page language is English -->
+<head>                                           <!-- settings for the browser (not shown on the page) -->
+  <meta charset="utf-8">                         <!-- lets the page show all letters correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page fit a phone screen -->
+  <title>Request · DormFix</title>               <!-- the text on the browser tab -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">  <!-- loads the fonts -->
+  <link rel="stylesheet" href="../css/base.css"> <!-- shared colors, buttons, forms -->
+  <link rel="stylesheet" href="../css/app.css">  <!-- sidebar and top bar -->
+  <link rel="stylesheet" href="../css/student.css">  <!-- styles for the student pages -->
+  <link rel="stylesheet" href="../css/chat.css">  <!-- styles for the chat box -->
+</head>
+<body>
+  <main id="page">                               <!-- the content area; layout.js puts the sidebar around it -->
+    <a class="back" href="my-requests.html">← Back to My Requests</a>
+    <div id="state"></div>                       <!-- "Loading..." or an error message -->
+
+    <div id="detail" hidden>                     <!-- everything below is shown once the request is loaded -->
+      <h1 id="title"></h1>                       <!-- "#REQ-0247 · Plumbing issue" -->
+      <p class="subtitle" id="subtitle"></p>     <!-- "Room B-204 · Submitted ..." -->
+      <div class="badges" id="badges"></div>     <!-- status and urgent badges -->
+
+      <section class="card progress" id="progress" aria-label="Progress"></section>  <!-- the four-step bar -->
+
+      <div class="detail-grid">                  <!-- two columns: left and right -->
+        <div class="detail-left">
+          <section class="card" id="details"></section>   <!-- description, photo, technician -->
+          <section class="card" id="history"></section>   <!-- status history -->
+        </div>
+        <div class="detail-right">
+          <div id="actions"></div>               <!-- confirm / reopen / rating (added in the next step) -->
+          <section class="card chat" id="chat"></section> <!-- chat with staff -->
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../js/pages/student-request.js"></script>  <!-- this page's code -->
+</body>
+</html>

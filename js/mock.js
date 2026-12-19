@@ -27,11 +27,15 @@ const REQUESTS = [
     technician: { name: 'Vanna Kim' }, createdAt: '2026-12-09T04:20:00Z', confirmedByStudent: true },
 ];
 
-// Extra details for the request page (built later).
+// Extra details for the request page (description, estimated time, history).
 const DETAILS = {
+  246: { description: 'The ceiling light flickers and turns off.', estimatedAt: '2026-12-13T10:00:00Z',
+    history: [ { status: 'Done', by: 'Dara Sok', at: '2026-12-13T10:20:00Z' }, { status: 'In progress', by: 'Dara Sok', at: '2026-12-13T09:00:00Z' }, { status: 'Assigned', by: 'Sophea Lim', at: '2026-12-13T08:40:00Z' }, { status: 'Submitted', by: 'Sophea Chan', at: '2026-12-13T08:15:00Z' } ] },
   247: { description: 'Water is leaking from the pipe under the sink.', estimatedAt: '2026-12-14T07:00:00Z',
     history: [ { status: 'In progress', by: 'Dara Sok', at: '2026-12-14T04:00:00Z' }, { status: 'Assigned', by: 'Sophea Lim', at: '2026-12-14T03:45:00Z' }, { status: 'Submitted', by: 'Sophea Chan', at: '2026-12-14T03:30:00Z' } ] },
 };
+
+// Chat messages for each request.
 const MESSAGES = {
   247: [ { id: 1, text: 'I will bring a new valve.', createdAt: '2026-12-14T04:05:00Z', sender: { id: 3, name: 'Dara Sok', role: 'Technician' } } ],
 };
@@ -78,7 +82,7 @@ export async function mockRequest(path, method, body, token) {
     const id = Number(match[1]);
     const request = REQUESTS.find((r) => r.id === id);
     if (!request) throw fail(404, 'NOT_FOUND', 'Request not found.');
-    if (!match[2] && method === 'GET') return { request: { description: '', history: [], ...request, ...DETAILS[id] } };
+    if (!match[2] && method === 'GET') return { request: { description: 'Sample description.', history: [{ status: 'Submitted', by: 'Sophea Chan', at: request.createdAt }], ...request, ...DETAILS[id] } };
     MESSAGES[id] = MESSAGES[id] || [];
     if (match[2] === 'messages' && method === 'GET') return { items: MESSAGES[id] };
     if (match[2] === 'messages' && method === 'POST') {
