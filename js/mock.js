@@ -38,6 +38,15 @@ const MESSAGES = {
   247: [ { id: 1, text: 'I will bring a new valve.', createdAt: '2026-12-14T04:05:00Z', sender: { id: 3, name: 'Dara Sok', role: 'Technician' } } ],
 };
 
+// Notifications. Which ones are read is remembered while the tab is open, so the red number changes across pages.
+const readIds = JSON.parse(sessionStorage.getItem('mock_read') || '[]');
+const NOTIFICATIONS = [
+  { id: 1, type: 'status', title: 'Status changed to In Progress', requestId: 247, requestCode: 'REQ-0247', createdAt: '2026-12-14T04:00:00Z', read: false },
+  { id: 2, type: 'assigned', title: 'Technician assigned', text: 'Dara Sok will handle #REQ-0247', requestId: 247, createdAt: '2026-12-14T03:45:00Z', read: false },
+  { id: 3, type: 'done', title: 'Repair done', text: 'Please confirm #REQ-0246', requestId: 246, createdAt: '2026-12-13T10:20:00Z', read: false },
+  { id: 4, type: 'message', title: 'New message', text: 'Vanna Kim replied on #REQ-0245', requestId: 245, createdAt: '2026-12-12T03:00:00Z', read: true },
+].map((n) => ({ ...n, read: n.read || readIds.includes(n.id) }));
+
 // ----- The fake server: it answers each kind of request -----
 export async function mockRequest(path, method, body, token) {
   await wait(400);   // a short pause, like a real server
@@ -56,6 +65,16 @@ export async function mockRequest(path, method, body, token) {
     const user = token && USERS[token.replace('mock-', '')];
     if (!user) throw fail(401, 'UNAUTHORIZED', 'Session expired.');
     return { user };
+  }
+
+  // Notifications: the list, the unread number, and "mark as read"
+  if (path === '/notifications' && method === 'GET') return { items: NOTIFICATIONS };
+  if (path === '/notifications/unread-count' && method === 'GET') return { count: NOTIFICATIONS.filter((n) => !n.read).length };
+  const readMatch = path.match(/^\/notifications\/(\d+)\/read$/);
+  if (readMatch && method === 'POST') {
+    const note = NOTIFICATIONS.find((n) => n.id === Number(readMatch[1]));
+    if (note) { note.read = true; readIds.push(note.id); sessionStorage.setItem('mock_read', JSON.stringify(readIds)); }
+    return { ok: true };
   }
 
   // List my requests: /requests?page=1&limit=10&status=done

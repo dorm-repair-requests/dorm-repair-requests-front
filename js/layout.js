@@ -1,4 +1,5 @@
 // layout.js: draws the sidebar and the top bar around the content of a page.
+import { startBadge } from './notifications.js';   // keeps the red number in the menu up to date
 
 // The menu items. To add a page to the menu, add one line here.
 // "icon" is the inside of a small SVG picture.
@@ -71,4 +72,6 @@ export function renderLayout(user, activeId) {
   document.getElementById('avatar').textContent = initials(user.name);
   document.getElementById('user-name').textContent = user.name;
   document.getElementById('user-role').textContent = user.role[0].toUpperCase() + user.role.slice(1);
+  startBadge();
 }
+

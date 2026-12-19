@@ -579,3 +579,71 @@ table.requests {
 }
 
 /* space under the comment box */
+
+/* ----- Notifications list ----- */
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+}
+
+/* the rows in a column */
+.notif {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* one row (white = already read) */
+.notif.unread {
+  background: var(--blue-soft);
+  border-color: #cfdcf8;
+}
+
+/* unread rows are light blue */
+.notif:hover {
+  border-color: var(--blue);
+}
+
+/* blue border on hover */
+.notif-icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* round icon */
+.notif-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* icon style */
+.notif-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* "Status changed to In Progress" */
+.notif .meta-line {
+  margin-top: 2px;
+}
+
+/* small grey line under the title */
