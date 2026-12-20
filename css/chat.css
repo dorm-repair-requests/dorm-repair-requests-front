@@ -1,0 +1,49 @@
+/* ===== chat.css: the chat box (used by the student page and the staff page) ===== */
+
+.chat-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    max-height: 320px; 
+    margin-bottom: 10px; 
+    overflow-y: auto; 
+}  /* messages, scroll when long */
+
+.msg { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 3px; 
+}   /* one message */
+
+.msg-mine { 
+    align-items: flex-end; 
+}/* my messages sit on the right */
+
+.msg-meta { 
+    font-size: 10px; 
+    color: var(--muted); 
+}    /* name and time */
+
+.bub {
+    max-width: 85%; 
+    padding: 8px 10px; 
+    border-radius: 10px; 
+    background: var(--blue-soft); 
+    font-size: 12px; 
+    line-height: 1.4; 
+    overflow-wrap: anywhere; 
+}  /* a message bubble */
+
+.msg-mine .bub { 
+    background: var(--blue); 
+    color: #fff; 
+}           /* my bubble is blue */
+
+.chat-form { 
+    display: flex; 
+    gap: 8px; 
+}                            /* input and Send button in a row */
+.chat-form .input { 
+    flex: 1; 
+}            /* the input takes the free space */

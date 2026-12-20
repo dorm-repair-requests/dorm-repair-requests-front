@@ -1,0 +1,85 @@
+<!DOCTYPE html>                                  <!-- tells the browser this is a modern HTML page -->
+<html lang="en">                                 <!-- the page language is English -->
+<head>                                           <!-- settings for the browser (not shown on the page) -->
+  <meta charset="utf-8">                         <!-- lets the page show all letters correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page fit a phone screen -->
+  <title>New Request · DormFix</title>           <!-- the text on the browser tab -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">  <!-- loads the fonts -->
+  <link rel="stylesheet" href="../css/base.css"> <!-- shared colors, buttons, forms -->
+  <link rel="stylesheet" href="../css/app.css">  <!-- sidebar and top bar -->
+  <link rel="stylesheet" href="../css/student.css">  <!-- styles for the student pages -->
+</head>
+<body>
+  <main id="page">                               <!-- the content area; layout.js puts the sidebar around it -->
+
+    <!-- ===== Screen 1: the form ===== -->
+    <section id="form-view">
+      <h1>New Repair Request</h1>                <!-- page title -->
+      <p class="subtitle">Tell us what needs to be fixed.</p>
+
+      <form id="request-form" class="card form-card" novalidate>  <!-- novalidate: our own code checks the fields -->
+        <p class="error" data-form-error role="alert"></p>        <!-- a message from the server shows here -->
+
+        <div class="field">                      <!-- Room number -->
+          <label for="roomNumber">Room Number</label>
+          <input class="input" id="roomNumber" name="roomNumber" autocomplete="off">
+          <p class="error" data-error-for="roomNumber"></p>       <!-- error text for this field -->
+        </div>
+
+        <div class="type-choices" role="radiogroup" aria-label="Problem type">  <!-- two big choices -->
+          <label class="type-choice">            <!-- Plumbing choice -->
+            <input type="radio" name="problemType" value="plumbing">
+            <span class="type-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <span><b>Plumbing</b><small>Tap, pipe, toilet or drainage</small></span>
+          </label>
+          <label class="type-choice">            <!-- Electrical choice -->
+            <input type="radio" name="problemType" value="electrical">
+            <span class="type-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+            <span><b>Electrical</b><small>Light, socket or power</small></span>
+          </label>
+        </div>
+        <p class="error" data-error-for="problemType"></p>
+
+        <div class="field">                      <!-- Description -->
+          <label for="description">Describe the Problem <span id="desc-count">(0/1000)</span></label>
+          <textarea class="input" id="description" name="description" maxlength="1000" placeholder="Explain what happened..."></textarea>
+          <p class="error" data-error-for="description"></p>
+        </div>
+
+        <div class="field">                      <!-- Photo (optional) -->
+          <label class="photo-drop">
+            <input class="visually-hidden" id="photo" name="photo" type="file" accept="image/jpeg,image/png">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Attach a photo (optional) · JPG or PNG, max 5 MB</span>
+          </label>
+          <p class="error" data-error-for="photo"></p>
+          <div class="photo-preview" id="photo-preview" hidden>   <!-- shown after a photo is chosen -->
+            <img id="photo-img" alt="Preview of the selected photo">
+            <button class="btn btn-outline" type="button" id="photo-remove">Remove</button>
+          </div>
+        </div>
+
+        <div class="form-actions">               <!-- the two buttons -->
+          <button class="btn" type="submit">Submit Request</button>
+          <a class="btn btn-outline" href="home.html">Cancel</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Screen 2: shown after the request is sent ===== -->
+    <section id="done-view" class="card done-card" hidden>
+      <div class="done-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>  <!-- green tick -->
+      <h2>Request Submitted!</h2>
+      <p class="subtitle">Your Request ID</p>
+      <div class="done-code" id="done-code"></div>   <!-- script fills the ID -->
+      <div id="done-status"></div>                   <!-- script fills the status badge -->
+      <div class="done-actions">
+        <a class="btn" id="done-view-link" href="my-requests.html">View This Request</a>
+        <a class="btn btn-outline" href="home.html">Back to Home</a>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="../js/pages/new-request.js"></script>  <!-- this page's code -->
+</body>
+</html>

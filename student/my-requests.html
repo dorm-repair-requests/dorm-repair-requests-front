@@ -1,0 +1,45 @@
+<!DOCTYPE html>                                  <!-- tells the browser this is a modern HTML page -->
+<html lang="en">                                 <!-- the page language is English -->
+<head>                                           <!-- settings for the browser (not shown on the page) -->
+  <meta charset="utf-8">                         <!-- lets the page show all letters correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page fit a phone screen -->
+  <title>My Requests · DormFix</title>           <!-- the text on the browser tab -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">  <!-- loads the fonts -->
+  <link rel="stylesheet" href="../css/base.css"> <!-- shared colors, buttons, forms -->
+  <link rel="stylesheet" href="../css/app.css">  <!-- sidebar and top bar -->
+  <link rel="stylesheet" href="../css/student.css">  <!-- styles for the student pages -->
+</head>
+<body>
+  <main id="page">                               <!-- the content area; layout.js puts the sidebar around it -->
+    <h1>My Requests</h1>                         <!-- page title -->
+    <p class="subtitle">Every request you have sent, with its current status.</p>
+
+    <div class="chips" role="group" aria-label="Filter by status">   <!-- the filter buttons -->
+      <button class="chip" type="button" data-status="" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-status="submitted" aria-pressed="false">Submitted</button>
+      <button class="chip" type="button" data-status="assigned" aria-pressed="false">Assigned</button>
+      <button class="chip" type="button" data-status="in_progress" aria-pressed="false">In Progress</button>
+      <button class="chip" type="button" data-status="done" aria-pressed="false">Done</button>
+    </div>
+
+    <section class="card table-card">            <!-- the white box that holds the table -->
+      <div class="table-head">
+        <h2>All My Requests</h2>
+        <a class="btn" href="new-request.html">+ New Request</a>
+      </div>
+      <div class="table-wrap">                   <!-- lets the table scroll sideways on a phone -->
+        <table class="requests">
+          <thead>                                <!-- the grey-blue heading row -->
+            <tr><th scope="col">#</th><th scope="col">Issue</th><th scope="col">Room</th><th scope="col">Submitted Date</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>              <!-- my-requests.js fills the rows here -->
+        </table>
+      </div>
+      <div id="state" aria-live="polite"></div>  <!-- "Loading...", "No requests", or an error -->
+    </section>
+
+    <button class="btn btn-outline" id="more" type="button" hidden>Load more</button>  <!-- shown when there are more requests -->
+  </main>
+  <script type="module" src="../js/pages/my-requests.js"></script>  <!-- this page's code -->
+</body>
+</html>

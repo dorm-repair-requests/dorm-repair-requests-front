@@ -1,0 +1,25 @@
+/* ===== login.css: only the login page ===== */
+
+.auth {
+  min-height: 100vh;                     /* the page is at least as tall as the screen */
+  max-width: 400px;                      /* the form is not wider than 400px */
+  margin: 0 auto;                        /* center the form left/right */
+  padding: 24px;                         /* space around the form */
+  display: flex;                         /* stack the parts top to bottom */
+  flex-direction: column;                /* vertical stack */
+  justify-content: center;               /* center the form up/down */
+}
+.auth-logo {
+  width: 52px;                           /* logo square width */
+  height: 52px;                          /* logo square height */
+  border-radius: 14px;                   /* rounded corners */
+  background: var(--blue);               /* blue square */
+  color: #fff;                           /* white letter */
+  display: flex;                         /* lets us center the letter */
+  align-items: center;                   /* center up/down */
+  justify-content: center;               /* center left/right */
+  font: 700 24px var(--font-title);      /* big bold letter "D" */
+}
+.auth h1 { margin: 18px 0 6px; font-size: 28px; }   /* "Log in to DormFix" */
+.auth .lead { margin: 0 0 24px; color: var(--muted); }  /* grey sentence under the title */
+.field { margin-bottom: 14px; }          /* space between two fields */
