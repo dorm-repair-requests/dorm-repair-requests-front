@@ -28,7 +28,7 @@ export function renderLayout(user, activeId) {
 
   // Make one link for every menu item. Only the active one gets the class "active".
   const links = MENU.map((item) => `
-    <a href="${item.file}" class="${item.id === activeId ? 'active' : ''}">
+    <a href="${item.file}" class="${item.id === activeId ? 'active' : ''}" ${item.id === activeId ? 'aria-current="page"' : ''}>
       <svg viewBox="0 0 24 24">${item.icon}</svg>
       <span>${item.label}</span>
       ${item.id === 'notifications' ? '<span class="count" id="notif-count" hidden></span>' : ''}
@@ -37,6 +37,7 @@ export function renderLayout(user, activeId) {
   const shell = document.createElement('div');    // a new <div> that holds everything
   shell.className = 'shell';                      // the CSS class from app.css
   shell.innerHTML = `
+    <a class="skip-link" href="#page">Skip to content</a>
     <aside class="sidebar">
       <div class="logo">
         <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>

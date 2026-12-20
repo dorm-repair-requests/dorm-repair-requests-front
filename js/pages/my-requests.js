@@ -35,12 +35,12 @@ function makeRow(r) {
   view.innerHTML = `${EYE} View`;            // the eye icon and the word "View"
 
   return el('tr', {},
-    el('td', { class: 'req-code', text: `#${r.code}` }),               // #REQ-0247
-    el('td', {}, el('div', { class: 'issue' }, icon, el('span', { text: `${TYPES[r.problemType] || r.problemType} issue` }))),
-    el('td', { text: r.roomNumber }),                                    // B-204
-    el('td', { text: formatDate(r.createdAt) }),                         // 14 Dec 2026, 10:30
-    el('td', {}, statusBadge(r.status)),                                 // the colored status
-    el('td', {}, view));                                                 // the View button
+    el('td', { class: 'req-code', text: `#${r.code}`, 'data-label': 'Request' }),         // #REQ-0247
+    el('td', { 'data-label': 'Issue' }, el('div', { class: 'issue' }, icon, el('span', { text: `${TYPES[r.problemType] || r.problemType} issue` }))),
+    el('td', { text: r.roomNumber, 'data-label': 'Room' }),                               // B-204
+    el('td', { text: formatDate(r.createdAt), 'data-label': 'Submitted' }),               // 14 Dec 2026, 10:30
+    el('td', { 'data-label': 'Status' }, statusBadge(r.status)),                          // the colored status
+    el('td', {}, view));                                                                  // the View button
 }
 
 // Show a message under the table.
