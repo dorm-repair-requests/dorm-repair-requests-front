@@ -647,3 +647,98 @@ table.requests {
 }
 
 /* small grey line under the title */
+
+/* ===== Polish (task #45) ===== */
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* the "Back" link is easy to tap */
+.msg-meta,
+.bar,
+.requests th,
+.type-choice small {
+  font-size: 12px;
+}
+
+/* small texts were 10-11px, now 12px */
+.star {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* each star is easy to tap */
+
+@media (max-width: 800px) {
+
+  /* on a phone */
+  .chip,
+  .btn-small {
+    min-height: 44px;
+  }
+
+  /* filter and View buttons are easy to tap */
+}
+
+/* On a small phone the table becomes a list of cards (no sideways scrolling) */
+@media (max-width: 640px) {
+  table.requests {
+    min-width: 0;
+  }
+
+  /* the table may be as narrow as the screen */
+  .requests thead {
+    display: none;
+  }
+
+  /* the heading row is not needed */
+  .requests,
+  .requests tbody,
+  .requests tr,
+  .requests td {
+    display: block;
+  }
+
+  /* every part becomes a block */
+  .requests tr {
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* each request is a card */
+  .requests td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border: 0;
+  }
+
+  /* label left, value right */
+  .requests td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* the label comes from data-label */
+  .requests td:last-child {
+    padding-top: 10px;
+  }
+
+  /* space above the View button */
+  .requests td:last-child::before {
+    content: none;
+  }
+
+  /* the View button has no label */
+  .requests td:last-child .btn {
+    width: 100%;
+  }
+
+  /* the View button is full width */
+}

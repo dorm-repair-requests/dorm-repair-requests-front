@@ -50,10 +50,13 @@ async function act(path, body, okText, buttons) {
 function ratingForm() {
   let stars = 0;                                                      // how many stars are chosen
   const starButtons = [1, 2, 3, 4, 5].map((n) => {
-    const button = el('button', { class: 'star', type: 'button', 'aria-label': `${n} star${n > 1 ? 's' : ''}`, text: '★' });
+    const button = el('button', { class: 'star', type: 'button', 'aria-label': `${n} star${n > 1 ? 's' : ''}`, 'aria-pressed': 'false', text: '★' });
     button.addEventListener('click', () => {
       stars = n;                                                      // remember the choice
-      starButtons.forEach((b, i) => b.classList.toggle('on', i < n)); // color the first n stars
+        starButtons.forEach((b, i) => {                                 // for every star:
+        b.classList.toggle('on', i < n);                              // color the first n stars
+        b.setAttribute('aria-pressed', String(i < n));                // tell screen readers which stars are chosen
+      });
     });
     return button;
   });
