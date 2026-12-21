@@ -1,0 +1,26 @@
+<!DOCTYPE html> <!-- tells the browser this is a modern HTML page -->
+<html lang="en"> <!-- the page language is English -->
+
+<head> <!-- settings for the browser (not shown on the page) -->
+    <meta charset="utf-8"> <!-- lets the page show all letters correctly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- makes the page fit a phone screen -->
+    <title>Notifications · DormFix</title> <!-- the text on the browser tab -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet"> <!-- loads the fonts -->
+    <link rel="stylesheet" href="../css/base.css"> <!-- shared colors, buttons, forms -->
+    <link rel="stylesheet" href="../css/app.css"> <!-- sidebar and top bar -->
+    <link rel="stylesheet" href="../css/student.css"> <!-- the notification list styles -->
+</head>
+
+<body>
+    <main id="page"> <!-- the content area; layout.js puts the sidebar around it -->
+        <h1>Notifications</h1> <!-- page title -->
+        <p class="subtitle">Updates on your repair requests.</p>
+
+        <div id="list" class="notif-list" aria-live="polite"></div> <!-- notifications-page.js fills this -->
+    </main>
+    <script type="module" src="../js/pages/notifications-page.js"></script> <!-- the same code as the student page -->
+</body>
+
+</html>

@@ -5,8 +5,8 @@ import { renderLayout } from '../layout.js';     // draws the sidebar and top ba
 import { showCount } from '../notifications.js'; // updates the red number in the sidebar
 import { el, formatDate } from '../ui.js';       // small helpers
 
-const user = await guard(['student']);           // get the logged-in student
-renderLayout(user, 'notifications');             // draw the frame, highlight "Notifications"
+const user = await guard(['student', 'manager', 'technician']);   // any logged-in user may enter           // get the logged-in student
+renderLayout(user, 'notifications', 'Notifications');   // draw the frame, highlight "Notifications" (the third part is the page name in the staff top bar)           // draw the frame, highlight "Notifications"
 
 const list = document.getElementById('list');    // where the notifications go
 

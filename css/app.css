@@ -377,3 +377,42 @@
 
   /* five labels fit in the bottom bar */
 }
+
+/* ===== Staff pages (manager and technician) ===== */
+.crumbs {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* "DormFix / Open Requests" in the top bar */
+.crumbs span {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* the page name is darker */
+.side-user {
+  margin-top: auto;
+  font-size: 12px;
+}
+
+/* name and Logout at the bottom of the sidebar */
+.side-logout {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  opacity: 0.75;
+  font: 12px var(--font-body);
+  cursor: pointer;
+}
+
+/* "Logout" looks like a small link */
+.side-logout:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* clearer on hover */
