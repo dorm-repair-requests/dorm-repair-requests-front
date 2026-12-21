@@ -1,0 +1,29 @@
+<!DOCTYPE html>                                  <!-- tells the browser this is a modern HTML page -->
+<html lang="en">                                 <!-- the page language is English -->
+<head>                                           <!-- settings the browser needs (not shown on the page) -->
+  <meta charset="utf-8">                         <!-- lets the page show all letters correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page fit a phone screen -->
+  <title>Profile · DormFix</title>               <!-- the text shown on the browser tab -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">  <!-- loads the Inter and Poppins fonts -->
+  <link rel="stylesheet" href="../css/base.css"> <!-- colors, buttons, forms (../ = go up one folder) -->
+  <link rel="stylesheet" href="../css/app.css">  <!-- sidebar and top bar styles -->
+</head>
+<body>                                           <!-- everything you see on the page -->
+  <main id="page">                               <!-- the content area; layout.js moves it under the top bar -->
+    <h1>Profile</h1>                             <!-- the page title -->
+    <p class="subtitle">Your account information.</p>  <!-- grey line under the title -->
+
+    <section class="card profile-card">          <!-- a white box -->
+      <dl>                                       <!-- a list of label + value pairs -->
+        <div class="profile-row"><dt>Name</dt><dd id="p-name"></dd></div>        <!-- label "Name"; profile.js fills the value -->
+        <div class="profile-row"><dt>Role</dt><dd id="p-role"></dd></div>        <!-- label "Role" -->
+        <div class="profile-row"><dt>Room</dt><dd id="p-room"></dd></div>        <!-- label "Room" -->
+        <div class="profile-row"><dt>Login name</dt><dd id="p-login"></dd></div> <!-- label "Login name" -->
+      </dl>
+      <button class="btn btn-outline btn-block" id="logout" type="button">Log Out</button>  <!-- the Log Out button -->
+    </section>
+  </main>
+
+  <script type="module" src="../js/pages/profile.js"></script>  <!-- runs this page's code (module = it can import other files) -->
+</body>
+</html>
