@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>Complete payment | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="./css/tokens.css?v=25">
+    <link rel="stylesheet" href="./css/components.css?v=25">
+    <link rel="stylesheet" href="./css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="./assets/dormfix-logo.svg">
+    <script type="module" src="./js/theme-manager.js?v=25"></script>
+    <script type="module" src="./js/page-loader.js?v=25"></script>
+    <script type="module" src="./js/pages/checkout.js?v=25"></script>
+    <script type="module" src="./js/ux.js?v=25"></script>
+    <script type="module" src="./js/effects.js?v=25"></script>
+  </head>
+  <body class="landing-page checkout-page">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading DormFix...</span>
+      </div>
+    </div>
+    <header class="marketing-header auth-top">
+      <a class="brand-lockup" href="./index.html" aria-label="DormFix home">
+        <span class="brand-mark" aria-hidden="true"><img src="./assets/dormfix-logo.svg" alt=""></span>
+        <span data-system-dorm-name>DormFix</span>
+      </a>
+      <div data-language-host></div>
+      <button class="button" type="button" data-logout>Log out</button>
+    </header>
+    <main class="narrow checkout-main">
+      <section class="content-card checkout-card">
+        <p class="eyebrow">SECURE MANUAL PAYMENT</p>
+        <h1>Complete your payment</h1>
+        <p class="form-help">Pay the amount shown, then upload your payment receipt. DormFix will review the payment before activating your plan.</p>
+        <p id="checkout-loading" class="loading-indicator" role="status" aria-live="polite">
+          <span class="loading-mark" aria-hidden="true"></span>
+          Loading payment details...
+        </p>
+        <div id="checkout-message" class="form-message" role="alert" hidden></div>
+        <div id="checkout-details" hidden>
+          <dl class="billing-summary">
+            <div><dt>Plan</dt><dd id="checkout-plan"></dd></div>
+            <div><dt>Billing period</dt><dd id="checkout-period"></dd></div>
+            <div><dt>Amount to pay</dt><dd id="checkout-amount" class="checkout-amount"></dd></div>
+          </dl>
+          <div class="khqr-panel df-khqr-panel">
+            <div id="khqr-card" class="df-khqr-card" hidden>
+              <div class="df-khqr-card-header">
+                <span class="df-khqr-wordmark">KHQR</span>
+                <span class="df-khqr-mode-pill" id="khqr-mode-pill">Dynamic QR</span>
+              </div>
+              <div class="df-khqr-card-meta">
+                <div>
+                  <span id="khqr-merchant-name" class="df-khqr-merchant">DormFix</span>
+                  <strong id="khqr-card-amount" class="df-khqr-card-amount">$0.00 <small>USD</small></strong>
+                </div>
+                <span id="khqr-card-plan" class="df-khqr-plan-pill"></span>
+              </div>
+              <div class="df-khqr-divider" aria-hidden="true"></div>
+              <div class="df-khqr-qr-wrap">
+                <img id="khqr-image" alt="DormFix KHQR payment code" hidden>
+                <span class="df-khqr-usd-badge" aria-hidden="true">$</span>
+              </div>
+              <p id="khqr-card-ref" class="df-khqr-ref"></p>
+            </div>
+            <p id="khqr-loading" class="loading-indicator" role="status">
+              <span class="loading-mark" aria-hidden="true"></span>
+              Generating dynamic KHQR payment code...
+            </p>
+            <p id="khqr-instructions" class="form-help" hidden></p>
+            <div class="df-khqr-actions">
+              <button id="download-khqr" class="button button-primary" type="button" hidden>Download QR image</button>
+              <button id="refresh-khqr" class="button button-secondary" type="button" hidden>Refresh payment QR</button>
+            </div>
+            <a id="aba-payment-link" class="button button-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>Open ABA PayWay</a>
+            <p id="aba-payment-help" class="form-help" hidden>If the banking app asks for an amount, enter the amount shown above.</p>
+          </div>
+          <form id="receipt-form" class="receipt-form" hidden>
+            <label for="receipt-file">Payment receipt (JPG or PNG, up to 5 MB)</label>
+            <input id="receipt-file" name="receipt" type="file" accept="image/jpeg,image/png" required>
+            <p class="form-help">Upload only the payment confirmation. Do not upload identity documents or unrelated files.</p>
+            <button id="submit-receipt" class="button button-primary" type="submit">Send receipt for review</button>
+          </form>
+          <a id="back-to-billing" class="button" href="./staff/billing.html">Back to plan and billing</a>
+        </div>
+        <div id="checkout-waiting" class="state-card" role="status" hidden>
+          <h2>Waiting for payment review</h2>
+          <p>Your receipt has been sent. The DormFix team reviews it in the platform and will email you after a decision.</p>
+          <a class="button button-primary" href="./staff/billing.html">View plan and billing</a>
+        </div>
+        <a id="checkout-back-link" class="button" href="./staff/billing.html" hidden>Back to plan and billing</a>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>Create your DormFix account | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="./css/tokens.css?v=25">
+    <link rel="stylesheet" href="./css/components.css?v=25">
+    <link rel="stylesheet" href="./css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="./assets/dormfix-logo.svg">
+    <script type="module" src="./js/theme-manager.js?v=25"></script>
+    <script type="module" src="./js/page-loader.js?v=25"></script>
+    <script type="module" src="./js/pages/signup.js?v=25"></script>
+    <script type="module" src="./js/ux.js?v=25"></script>
+    <script type="module" src="./js/effects.js?v=25"></script>
+  </head>
+  <body class="landing-page signup-page">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading plans...</span>
+      </div>
+    </div>
+    <header class="marketing-header auth-top">
+      <a class="brand-lockup" href="./index.html" aria-label="DormFix home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>DormFix</span>
+      </a>
+      <div data-language-host></div>
+      <a class="button marketing-header-button" href="./index.html">Back to plans</a>
+    </header>
+
+    <main class="signup-main">
+      <section class="content-card signup-card">
+        <p class="eyebrow">YOUR DORM, BETTER CONNECTED</p>
+        <h1 id="signup-heading">Start your 14-day free trial</h1>
+        <p id="signup-intro" class="form-help">No payment is needed. Your trial begins after you verify your email address.</p>
+        <ol class="signup-progress" aria-label="Sign-up steps">
+          <li data-progress-step="1" aria-current="step">Choose plan</li>
+          <li data-progress-step="2">Your details</li>
+          <li data-progress-step="3">Review</li>
+        </ol>
+        <p id="signup-loading" class="loading-indicator" role="status" aria-live="polite">
+          <span class="loading-mark" aria-hidden="true"></span>
+          Loading available plans...
+        </p>
+        <div id="signup-error" class="form-message" role="alert" hidden></div>
+        <button id="retry-signup-load" class="button" type="button" hidden>Try again</button>
+
+        <form id="signup-form" hidden novalidate>
+          <section data-signup-step="1">
+            <h2>Choose your plan</h2>
+            <div id="plan-options"></div>
+            <label id="trial-plan-option" class="trial-plan-option">
+              <input type="radio" name="planCode" value="free_trial" checked>
+              <span><strong>Free trial</strong><small>14 days · up to 20 residents and 2 maintenance staff</small></span>
+            </label>
+            <p id="plan-period-help" class="form-help">No card or payment is required. Paid plans use manual KHQR receipt approval.</p>
+            <p id="step-one-error" class="field-error" aria-live="polite"></p>
+            <div class="signup-actions">
+              <a class="button" href="./index.html#pricing">View plans</a>
+              <button id="continue-to-details" class="button button-primary" type="button" disabled>Continue</button>
+            </div>
+          </section>
+
+          <section data-signup-step="2" hidden>
+            <h2>Your details</h2>
+            <div class="form-field">
+              <label for="manager-name">Your name</label>
+              <input id="manager-name" name="managerName" type="text" autocomplete="name" maxlength="100" required>
+              <p class="field-error" data-field-error="managerName" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="manager-login">Login name</label>
+              <input id="manager-login" name="loginName" type="text" autocomplete="username" minlength="3" maxlength="50" pattern="[A-Za-z0-9._\-]{3,50}" aria-describedby="manager-login-help" required>
+              <p id="manager-login-help" class="form-help">Sign in with this name or your email address.</p>
+              <p class="field-error" data-field-error="loginName" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="manager-email">Email address</label>
+              <input id="manager-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              <p class="field-error" data-field-error="email" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="manager-password">Password</label>
+              <input id="manager-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" aria-describedby="password-help" required>
+              <p id="password-help" class="form-help">Use at least 12 characters.</p>
+              <p class="field-error" data-field-error="password" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="manager-password-confirm">Confirm password</label>
+              <input id="manager-password-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="72" aria-describedby="confirm-password-error" required>
+              <p id="confirm-password-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="dorm-name">Dorm name</label>
+              <input id="dorm-name" name="dormName" type="text" autocomplete="organization" maxlength="100" required>
+              <p class="field-error" data-field-error="dormName" aria-live="polite"></p>
+            </div>
+            <div class="signup-actions">
+              <button class="button" type="button" data-previous-step>Back</button>
+              <button id="continue-to-review" class="button button-primary" type="button">Review details</button>
+            </div>
+          </section>
+
+          <section data-signup-step="3" hidden>
+            <h2>Review your details</h2>
+            <dl class="signup-summary">
+              <div><dt>Plan</dt><dd id="summary-plan">Free trial</dd></div>
+              <div><dt>Manager</dt><dd id="summary-manager"></dd></div>
+              <div><dt>Login name</dt><dd id="summary-login"></dd></div>
+              <div><dt>Email</dt><dd id="summary-email"></dd></div>
+              <div><dt>Dorm</dt><dd id="summary-dorm"></dd></div>
+              <div><dt>Today</dt><dd id="summary-today">$0 · no payment required</dd></div>
+              <div><dt>Plan starts</dt><dd id="summary-start">After account verification</dd></div>
+            </dl>
+            <label class="signup-consent">
+              <input id="verify-consent" type="checkbox" required>
+              <span id="verify-consent-copy">I understand my trial begins after I verify my email address.</span>
+            </label>
+            <p id="step-three-error" class="field-error" role="alert" aria-live="polite" hidden></p>
+            <div class="signup-actions">
+              <button class="button" type="button" data-previous-step>Back</button>
+              <button id="create-account" class="button button-primary" type="submit" disabled>
+                <span class="button-label">Create dorm account</span>
+                <span class="button-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+        </form>
+
+        <section id="signup-dorm-login" class="signup-dorm-login" aria-labelledby="signup-dorm-login-title" hidden>
+          <h2 id="signup-dorm-login-title">Your dorm sign-in URL</h2>
+          <p class="form-help">Share this link with residents and staff. Sign-in is available after email verification and, for paid plans, payment approval.</p>
+          <label for="signup-dorm-login-url">Sign-in URL</label>
+          <div class="signup-actions">
+            <input id="signup-dorm-login-url" type="url" readonly>
+            <button id="copy-signup-dorm-login-url" class="button" type="button">Copy URL</button>
+          </div>
+          <p id="signup-dorm-login-message" class="form-help" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="signup-payment" class="signup-payment" aria-labelledby="signup-payment-title" hidden>
+          <h2 id="signup-payment-title">Pay and upload your transfer receipt</h2>
+          <p id="signup-payment-intro" class="form-help"></p>
+          <div class="signup-payment-layout">
+            <div class="signup-payment-method">
+              <div class="khqr-panel df-khqr-panel">
+                <div id="signup-khqr-card" class="df-khqr-card" hidden>
+                  <div class="df-khqr-card-header">
+                    <span class="df-khqr-wordmark">KHQR</span>
+                    <span class="df-khqr-mode-pill" id="signup-khqr-mode-pill">Dynamic QR</span>
+                  </div>
+                  <div class="df-khqr-card-meta">
+                    <div>
+                      <span id="signup-khqr-merchant" class="df-khqr-merchant">DormFix</span>
+                      <strong id="signup-khqr-amount" class="df-khqr-card-amount">$0.00 <small>USD</small></strong>
+                    </div>
+                    <span id="signup-khqr-plan" class="df-khqr-plan-pill"></span>
+                  </div>
+                  <div class="df-khqr-divider" aria-hidden="true"></div>
+                  <div class="df-khqr-qr-wrap">
+                    <img id="signup-khqr-image" alt="DormFix payment QR code" hidden>
+                    <span class="df-khqr-usd-badge" aria-hidden="true">$</span>
+                  </div>
+                  <p id="signup-khqr-ref" class="df-khqr-ref"></p>
+                </div>
+                <p id="signup-khqr-status" class="form-help" role="status" aria-live="polite">Generating dynamic payment QR...</p>
+              </div>
+              <div class="df-khqr-actions">
+                <button id="signup-download-khqr" class="button button-primary" type="button" hidden>Download QR image</button>
+                <button id="signup-refresh-khqr" class="button button-secondary" type="button" hidden>Refresh payment QR</button>
+              </div>
+              <a id="signup-payment-link" class="button button-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>Open payment link</a>
+            </div>
+            <form id="signup-receipt-form" class="receipt-form">
+              <label for="signup-receipt">Transaction receipt</label>
+              <input id="signup-receipt" name="receipt" type="file" accept="image/jpeg,image/png" required>
+              <p class="form-help">Upload a clear JPG or PNG image, up to 5 MB. The DormFix team will review it.</p>
+              <button id="signup-submit-receipt" class="button button-primary" type="submit">
+                <span class="button-label">Send receipt for review</span>
+                <span class="button-spinner" aria-hidden="true"></span>
+              </button>
+            </form>
+          </div>
+          <div id="signup-payment-message" class="form-message" role="status" aria-live="polite" hidden></div>
+          <p class="form-help">A verification link was also sent to your email. Verify your email to sign in; your subscription starts after payment approval.</p>
+          <p class="form-help">If you need to finish later, verify your email first, then sign in with your login name or email and upload the receipt from Billing.</p>
+        </section>
+
+        <section id="signup-success" class="signup-success" role="status" aria-live="polite" hidden>
+          <div class="signup-success-mark" aria-hidden="true">✓</div>
+          <h2 tabindex="-1">Verify your account</h2>
+          <p id="signup-success-message"></p>
+          <a id="signup-sign-in-link" class="button button-primary" href="#" hidden>Continue to dorm sign-in</a>
+          <p class="form-help">Open the verification link in your email to activate your account. In local development, check the API console for the email link.</p>
+          <a class="button button-primary" href="./index.html">Back to DormFix</a>
+        </section>
+
+        <p class="form-help signup-login-link">Already have an account? Use your dorm's sign-in link.</p>
+      </section>
+    </main>
+
+    <footer class="marketing-footer">
+      <div class="marketing-footer-brand">
+        <strong>DormFix</strong>
+        <span>Maintenance operations for apartment and dorm teams</span>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="./how-it-works.html">How it works</a>
+        <a href="./features.html">Features</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+      <a class="marketing-footer-admin" href="./platform/login.html">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M6 8V6a4 4 0 0 1 8 0v2m-9 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Super Admin sign in</span>
+      </a>
+    </footer>
+  </body>
+</html>

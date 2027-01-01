@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>Manage accounts | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/accounts.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="staff-page" data-role="staff">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading staff workspace...</span>
+      </div>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="../index.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-system-dorm-name>DormFix</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><div data-notification-host></div><div class="app-user"><span class="avatar-initial" data-avatar aria-hidden="true"></span><span class="profile-copy"><strong data-user-name></strong><span data-user-role>Staff</span></span></div><button class="staff-logout" type="button" data-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Main navigation"><a href="./open.html" data-nav-group="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Zm0 6v5m0 3h.01"/></svg><span>Open requests</span></a><a href="./dashboard.html" data-nav-group="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/></svg><span>All requests</span></a><a href="./reports.html" data-nav-group="operations" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg><span>Reports &amp; costs</span></a><a href="./accounts.html" data-nav-group="management" data-manager-only hidden aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Accounts</span></a><a href="./billing.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Plan &amp; billing</span></a></nav>
+
+    <main>
+      <div id="auth-error" class="form-message" data-auth-error role="alert" hidden></div>
+      <div id="account-message" class="form-message" role="status" aria-live="polite" hidden></div>
+
+      <!-- Hero Header -->
+      <section class="df-hero-banner">
+        <div class="df-hero-copy">
+          <span class="df-live-pill"><span class="df-live-dot" aria-hidden="true"></span>People &amp; Access</span>
+          <h1>Manage accounts</h1>
+          <p>Create resident and technician accounts, manage roles, and review profile update requests.</p>
+        </div>
+        <div class="df-hero-actions">
+          <button id="open-create-account" class="button button-primary button-big df-cta-glow" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Create account</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Clean 4-Card KPI Strip -->
+      <section class="df-kpi-grid df-kpi-grid-4" aria-label="Account summary">
+        <article class="df-kpi-card" style="--stagger-i:0">
+          <div class="df-kpi-top">
+            <span class="df-kpi-label">Total accounts</span>
+            <span class="df-kpi-icon is-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+          </div>
+          <div class="df-kpi-value-row">
+            <strong id="acc-total-count">—</strong>
+            <span class="df-kpi-sub">Workspace</span>
+          </div>
+          <div class="df-kpi-bar"><span style="width:100%"></span></div>
+        </article>
+
+        <article class="df-kpi-card" style="--stagger-i:1">
+          <div class="df-kpi-top">
+            <span class="df-kpi-label">Students</span>
+            <span class="df-kpi-icon is-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            </span>
+          </div>
+          <div class="df-kpi-value-row">
+            <strong id="acc-student-count">—</strong>
+            <span class="df-kpi-sub" id="acc-student-pct">0%</span>
+          </div>
+          <div class="df-kpi-bar is-blue"><span id="acc-student-bar" style="width:0%"></span></div>
+        </article>
+
+        <article class="df-kpi-card" style="--stagger-i:2">
+          <div class="df-kpi-top">
+            <span class="df-kpi-label">Technicians</span>
+            <span class="df-kpi-icon is-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m14.7 6.3 3-3a5 5 0 0 1-6.1 6.1l-7.3 7.3a2.1 2.1 0 0 0 3 3l7.3-7.3a5 5 0 0 1 6.1-6.1l-3 3-3-3Z"/></svg>
+            </span>
+          </div>
+          <div class="df-kpi-value-row">
+            <strong id="acc-tech-count">—</strong>
+            <span class="df-kpi-sub" id="acc-tech-pct">0%</span>
+          </div>
+          <div class="df-kpi-bar is-amber"><span id="acc-tech-bar" style="width:0%"></span></div>
+        </article>
+
+        <article class="df-kpi-card" style="--stagger-i:3">
+          <div class="df-kpi-top">
+            <span class="df-kpi-label">Active users</span>
+            <span class="df-kpi-icon is-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+          </div>
+          <div class="df-kpi-value-row">
+            <strong id="acc-active-count">—</strong>
+            <span class="df-kpi-sub" id="acc-active-pct">0%</span>
+          </div>
+          <div class="df-kpi-bar is-green"><span id="acc-active-bar" style="width:0%"></span></div>
+        </article>
+      </section>
+
+      <!-- Clean Segmented Section Tabs -->
+      <div class="df-section-tabs" role="tablist" aria-label="Account management sections">
+        <button type="button" class="df-section-tab is-active" role="tab" aria-selected="true" data-acc-tab="directory">
+          <span>Account Directory</span>
+          <span class="df-tab-badge" id="tab-directory-count">0</span>
+        </button>
+        <button type="button" class="df-section-tab" role="tab" aria-selected="false" data-acc-tab="requests">
+          <span>Profile Change Requests</span>
+          <span class="df-tab-badge is-amber" id="tab-requests-count">0</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: ACCOUNT DIRECTORY -->
+      <section id="panel-directory" class="df-tab-panel" data-acc-panel="directory">
+        <div class="df-filter-bar">
+          <div class="df-filter-row">
+            <div class="df-filter-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="account-search" type="search" placeholder="Search by name, login, room, or phone..." aria-label="Search accounts">
+              <button type="button" id="account-search-clear" class="df-search-clear" aria-label="Clear search" hidden>&times;</button>
+            </div>
+            <select id="account-filter" class="df-filter-select" aria-label="Filter by role">
+              <option value="all">All roles</option>
+              <option value="student">Students</option>
+              <option value="technician">Technicians</option>
+              <option value="manager">Managers</option>
+            </select>
+            <select id="account-status-filter" class="df-filter-select" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+            <button id="account-reset-filters" class="button button-secondary" type="button">Reset</button>
+
+            <!-- 3 Easy View Modes: Table | Cards | Compact List -->
+            <div class="df-view-toggle df-view-toggle-labeled" role="group" aria-label="Account display view">
+              <button type="button" class="df-view-btn is-active" data-acc-view="table" aria-pressed="true" title="Table view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+                <span>Table</span>
+              </button>
+              <button type="button" class="df-view-btn" data-acc-view="cards" aria-pressed="false" title="Card grid view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Cards</span>
+              </button>
+              <button type="button" class="df-view-btn" data-acc-view="list" aria-pressed="false" title="Compact list view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span>List</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="df-result-meta">
+          <span id="account-result-count" aria-live="polite">Loading accounts...</span>
+          <span class="df-hint-inline">Temporary passwords require a change on first sign-in.</span>
+        </div>
+
+        <!-- View 1: Clean SaaS Table -->
+        <div id="account-table-wrap" class="table-card df-acc-table-card">
+          <div class="table-scroll">
+            <table class="account-table df-clean-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Room</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="account-rows">
+                <tr><td colspan="6">Loading accounts...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- View 2: Modern Card Grid -->
+        <div id="account-cards-grid" class="df-acc-cards-grid" hidden></div>
+
+        <!-- View 3: High-Density Compact List -->
+        <div id="account-compact-list" class="df-acc-compact-list" hidden></div>
+      </section>
+
+      <!-- TAB 2: PROFILE CHANGE REQUESTS -->
+      <section id="panel-requests" class="df-tab-panel" data-acc-panel="requests" hidden>
+        <div id="profile-request-message" class="form-message" role="status" aria-live="polite" hidden></div>
+        <div class="table-card" style="padding: 20px;">
+          <div style="margin-bottom: 16px;">
+            <h2 id="profile-requests-heading" style="margin: 0 0 4px 0; font-size: 17px;">Profile change requests</h2>
+            <p style="margin: 0; font-size: 13px;">Review resident name, room, and phone update requests before approving.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="account-table profile-request-table df-clean-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Current details</th>
+                  <th>Requested details</th>
+                  <th>Submitted</th>
+                  <th style="text-align:right">Decision</th>
+                </tr>
+              </thead>
+              <tbody id="profile-request-rows">
+                <tr><td colspan="5">Loading profile requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modals (100% preserved fields & IDs) -->
+    <dialog id="create-account-dialog" class="manager-dialog df-modal">
+      <form id="create-account-form" class="manager-dialog-form">
+        <div class="df-modal-header">
+          <h2>Create account</h2>
+          <button type="button" class="df-modal-close" data-close-dialog aria-label="Close">&times;</button>
+        </div>
+        <div class="df-modal-body df-form-stack">
+          <label class="df-field"><span>Full name</span><input name="name" maxlength="100" placeholder="e.g. Sok Dara" required></label>
+          <label class="df-field"><span>Login name</span><input name="login" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]+" placeholder="e.g. student05" required></label>
+          <div class="df-form-2col">
+            <label class="df-field"><span>Account type</span><select name="role"><option value="student">Student</option><option value="technician">Technician</option></select></label>
+            <label id="create-room-field" class="df-field"><span>Room number</span><input name="roomNumber" maxlength="20" placeholder="e.g. B-204" required></label>
+          </div>
+          <label class="df-field"><span>Phone number</span><input name="phoneNumber" type="tel" maxlength="30" placeholder="Optional"></label>
+          <label class="df-field"><span>Temporary password</span><input name="temporaryPassword" minlength="12" maxlength="72" autocomplete="new-password" placeholder="At least 12 characters" required></label>
+          <div>
+            <button id="generate-password" class="button button-secondary" type="button">Generate secure password</button>
+          </div>
+          <p class="form-help" style="margin:0">Minimum 12 characters. Share this temporary password privately with the user.</p>
+        </div>
+        <div class="df-modal-footer">
+          <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+          <button class="button button-primary" type="submit">Create account</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="account-profile-dialog" class="manager-dialog account-profile-dialog df-modal">
+      <section class="account-profile-content" aria-labelledby="account-profile-heading">
+        <div class="df-modal-header">
+          <h2 id="account-profile-heading">User profile</h2>
+          <button type="button" class="df-modal-close" data-close-dialog aria-label="Close">&times;</button>
+        </div>
+        <div class="df-modal-body">
+          <div class="account-profile-header" style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+            <div class="account-profile-photo">
+              <img id="account-profile-photo" alt="" hidden>
+              <span id="account-profile-initial" aria-hidden="true">U</span>
+            </div>
+            <div>
+              <p id="account-profile-login" style="margin:0;font-weight:600;"></p>
+            </div>
+          </div>
+          <dl class="account-profile-details df-kv-grid" style="margin-bottom:0">
+            <div class="df-kv-item"><dt>Role</dt><dd id="account-profile-role"></dd></div>
+            <div class="df-kv-item"><dt>Room number</dt><dd id="account-profile-room"></dd></div>
+            <div class="df-kv-item"><dt>Phone number</dt><dd id="account-profile-phone"></dd></div>
+            <div class="df-kv-item"><dt>Account status</dt><dd id="account-profile-status"></dd></div>
+            <div class="df-kv-item"><dt>Created</dt><dd id="account-profile-created"></dd></div>
+            <div class="df-kv-item"><dt>Password change</dt><dd id="account-profile-password"></dd></div>
+          </dl>
+          <p id="account-profile-photo-message" class="form-message" role="status" hidden style="margin-top:12px"></p>
+        </div>
+        <div class="df-modal-footer">
+          <button class="button button-secondary" type="button" data-close-dialog>Close</button>
+        </div>
+      </section>
+    </dialog>
+
+    <dialog id="edit-account-dialog" class="manager-dialog df-modal">
+      <form id="edit-account-form" class="manager-dialog-form">
+        <div class="df-modal-header">
+          <h2>Edit account</h2>
+          <button type="button" class="df-modal-close" data-close-dialog aria-label="Close">&times;</button>
+        </div>
+        <div class="df-modal-body df-form-stack">
+          <input name="id" type="hidden">
+          <label class="df-field"><span>Full name</span><input name="name" maxlength="100" required></label>
+          <label class="df-field"><span>Login name</span><input name="login" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]+" required></label>
+          <label id="edit-room-field" class="df-field"><span>Room number</span><input name="roomNumber" maxlength="20"></label>
+          <label class="df-field"><span>Phone number</span><input name="phoneNumber" type="tel" maxlength="30"></label>
+        </div>
+        <div class="df-modal-footer">
+          <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+          <button class="button button-primary" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="reset-password-dialog" class="manager-dialog df-modal">
+      <form id="reset-password-form" class="manager-dialog-form">
+        <div class="df-modal-header">
+          <h2>Reset temporary password</h2>
+          <button type="button" class="df-modal-close" data-close-dialog aria-label="Close">&times;</button>
+        </div>
+        <div class="df-modal-body df-form-stack">
+          <input name="id" type="hidden">
+          <label class="df-field"><span>New temporary password</span><input name="temporaryPassword" minlength="12" maxlength="72" autocomplete="new-password" required></label>
+          <div>
+            <button id="generate-reset-password" class="button button-secondary" type="button">Generate secure password</button>
+          </div>
+          <p class="form-help" style="margin:0">The user must change this password at next sign-in.</p>
+        </div>
+        <div class="df-modal-footer">
+          <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+          <button class="button button-primary" type="submit">Reset password</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>Dorm management | DormFix Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/platform-dorms.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="staff-page platform-admin-page">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading platform console...</span>
+      </div>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="./dorms.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>DormFix Platform</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><a class="df-icon-btn df-platform-bell" href="./payments.html" title="Pending payment reviews" aria-label="Payment review alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><span class="notification-count" data-platform-pending-badge hidden></span></a><div class="app-user"><span class="avatar-initial" data-platform-avatar aria-hidden="true">A</span><span class="profile-copy"><strong data-platform-admin-name>Platform Admin</strong><span>Platform Admin</span></span></div><button class="staff-logout" type="button" data-platform-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Platform navigation"><a href="./dorms.html" data-nav-group="platform" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M9 7h2M9 11h2M9 15h2M16 11h4v10M2 21h20"/></svg><span>Dorms &amp; dashboard</span></a><a href="./payments.html" data-nav-group="platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Payment review</span></a><a href="./reports.html" data-nav-group="platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Reports</span></a><a href="./plans.html" data-nav-group="platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/></svg><span>Plans &amp; prices</span></a></nav>
+    <main class="platform-main">
+      <!-- Consistent Bento Hero Banner -->
+      <section class="df-hero-banner">
+        <div class="df-hero-copy">
+          <span class="df-live-pill"><span class="df-live-dot" aria-hidden="true"></span>Platform Overview</span>
+          <h1>Dorm management</h1>
+          <p>Monitor tenant workspaces, subscription states, active resident capacity, and monthly platform revenue.</p>
+        </div>
+        <div class="df-hero-actions">
+          <button id="platform-refresh-btn" class="button button-secondary df-refresh-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button id="platform-open-create-btn" class="button button-primary button-big df-cta-glow" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Create dorm</span>
+          </button>
+        </div>
+      </section>
+
+      <div id="platform-dashboard-message" class="form-message" role="status" aria-live="polite" hidden></div>
+
+      <!-- Vibrant Animated Bento KPI Grid (matches Student & Manager dashboards) -->
+      <dl id="platform-dashboard" class="df-kpi-grid df-platform-kpi-grid" aria-label="Platform summary"></dl>
+
+      <!-- Collapsible Create Dorm Panel -->
+      <details id="platform-create-panel" class="table-card manager-panel platform-create-panel">
+        <summary class="platform-create-summary">
+          <span class="platform-create-summary-copy">
+            <strong>Create a dorm account</strong>
+            <span>Provision a new tenant workspace, manager account, and active plan immediately.</span>
+          </span>
+          <span class="platform-create-summary-action">Open form</span>
+        </summary>
+        <div class="platform-create-body">
+          <p class="form-help platform-create-help">Admin-managed activation starts immediately and does not collect or record a payment. Set the manager's login name and initial password; they must change the password at first sign-in. They can sign in with either the login name or email address.</p>
+          <form id="create-dorm-form" class="manager-form-grid">
+            <label for="create-dorm-name">Dorm name
+              <input id="create-dorm-name" name="dormName" maxlength="100" autocomplete="organization" placeholder="e.g. Greenview Hall" required>
+            </label>
+            <label for="create-manager-name">Manager name
+              <input id="create-manager-name" name="managerName" maxlength="100" autocomplete="name" placeholder="e.g. Sokha Vong" required>
+            </label>
+            <label for="create-manager-login">Manager login name
+              <input id="create-manager-login" name="managerLogin" maxlength="50" minlength="3" pattern="[A-Za-z0-9._\-]{3,50}" autocomplete="username" placeholder="e.g. greenview_mgr" required>
+            </label>
+            <label for="create-manager-email">Manager email
+              <input id="create-manager-email" name="managerEmail" type="email" maxlength="254" autocomplete="email" placeholder="manager@dorm.com" required>
+            </label>
+            <label for="create-manager-password">Initial password
+              <input id="create-manager-password" name="managerPassword" type="password" minlength="12" maxlength="72" autocomplete="new-password" placeholder="Minimum 12 characters" required>
+            </label>
+            <label for="create-manager-password-confirm">Confirm initial password
+              <input id="create-manager-password-confirm" type="password" minlength="12" maxlength="72" autocomplete="new-password" placeholder="Re-enter password" required>
+            </label>
+            <label for="create-plan-code">Plan
+              <select id="create-plan-code" name="planCode" required disabled>
+                <option value="">Loading plans...</option>
+              </select>
+            </label>
+            <label for="create-plan-months">Access term
+              <select id="create-plan-months" name="months" required>
+                <option value="1">1 month</option>
+                <option value="12" selected>12 months</option>
+                <option value="24">24 months</option>
+              </select>
+            </label>
+            <div class="manager-form-actions">
+              <button id="create-dorm-submit" class="button button-primary" type="submit" disabled>Create dorm and activate plan</button>
+            </div>
+          </form>
+          <div id="create-dorm-result" class="platform-create-result" role="status" aria-live="polite" hidden></div>
+        </div>
+      </details>
+
+      <!-- Dorm Accounts Directory with Filter Bar -->
+      <section class="table-card manager-panel platform-dorm-list-panel">
+        <div class="manager-section-heading">
+          <div>
+            <h2>Dorm accounts</h2>
+            <p>Search tenants, filter by status, and manage subscriptions or access.</p>
+          </div>
+          <span id="platform-dorm-count" class="df-kpi-sub">0 dorms</span>
+        </div>
+
+        <div class="df-filter-bar" style="margin-bottom: 16px;">
+          <div class="df-filter-row">
+            <div class="df-filter-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="dorm-search-input" type="search" placeholder="Search dorm name, slug, manager, or plan..." aria-label="Search dorm accounts">
+              <button type="button" id="dorm-search-clear" class="df-search-clear" aria-label="Clear search" hidden>&times;</button>
+            </div>
+            <select id="dorm-status-filter" class="df-filter-select" aria-label="Filter by status">
+              <option value="">All dorms</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+              <option value="archived">Archived</option>
+            </select>
+            <button id="dorm-filter-reset" class="button button-secondary" type="button">Reset</button>
+          </div>
+        </div>
+
+        <p id="platform-dorm-loading" class="loading-indicator platform-dorm-loading" role="status" aria-live="polite" hidden>
+          <span class="loading-mark" aria-hidden="true"></span>Loading dorm accounts...
+        </p>
+        <div id="platform-dorm-empty" class="state-card empty-state platform-dorm-empty" hidden>
+          <h3 class="state-title">No dorm accounts found</h3>
+          <p class="state-description">No dorm accounts match this filter. Create a dorm account or reset your filters.</p>
+        </div>
+        <div id="platform-dorm-list" class="platform-payment-list"></div>
+      </section>
+    </main>
+
+    <footer class="platform-footer">
+      <a class="platform-footer-brand" href="./dorms.html">
+        <img src="../assets/dormfix-logo.svg" alt="">
+        <span>DormFix Platform</span>
+      </a>
+      <nav aria-label="Platform footer navigation">
+        <a href="./dorms.html">Dorms</a>
+        <a href="./payments.html">Payments</a>
+        <a href="./reports.html">Reports</a>
+        <a href="./plans.html">Plans</a>
+        <a href="../settings.html">Settings</a>
+      </nav>
+      <span>Platform Administration</span>
+    </footer>
+  </body>
+</html>

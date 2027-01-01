@@ -1,85 +1,212 @@
-<!DOCTYPE html>                                  <!-- tells the browser this is a modern HTML page -->
-<html lang="en">                                 <!-- the page language is English -->
-<head>                                           <!-- settings for the browser (not shown on the page) -->
-  <meta charset="utf-8">                         <!-- lets the page show all letters correctly -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page fit a phone screen -->
-  <title>New Request · DormFix</title>           <!-- the text on the browser tab -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">  <!-- loads the fonts -->
-  <link rel="stylesheet" href="../css/base.css"> <!-- shared colors, buttons, forms -->
-  <link rel="stylesheet" href="../css/app.css">  <!-- sidebar and top bar -->
-  <link rel="stylesheet" href="../css/student.css">  <!-- styles for the student pages -->
-</head>
-<body>
-  <main id="page">                               <!-- the content area; layout.js puts the sidebar around it -->
-
-    <!-- ===== Screen 1: the form ===== -->
-    <section id="form-view">
-      <h1>New Repair Request</h1>                <!-- page title -->
-      <p class="subtitle">Tell us what needs to be fixed.</p>
-
-      <form id="request-form" class="card form-card" novalidate>  <!-- novalidate: our own code checks the fields -->
-        <p class="error" data-form-error role="alert"></p>        <!-- a message from the server shows here -->
-
-        <div class="field">                      <!-- Room number -->
-          <label for="roomNumber">Room Number</label>
-          <input class="input" id="roomNumber" name="roomNumber" autocomplete="off">
-          <p class="error" data-error-for="roomNumber"></p>       <!-- error text for this field -->
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>New request | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/new-request.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="student-page new-request-page" data-role="student">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-
-        <div class="type-choices" role="radiogroup" aria-label="Problem type">  <!-- two big choices -->
-          <label class="type-choice">            <!-- Plumbing choice -->
-            <input type="radio" name="problemType" value="plumbing">
-            <span class="type-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-            <span><b>Plumbing</b><small>Tap, pipe, toilet or drainage</small></span>
-          </label>
-          <label class="type-choice">            <!-- Electrical choice -->
-            <input type="radio" name="problemType" value="electrical">
-            <span class="type-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-            <span><b>Electrical</b><small>Light, socket or power</small></span>
-          </label>
-        </div>
-        <p class="error" data-error-for="problemType"></p>
-
-        <div class="field">                      <!-- Description -->
-          <label for="description">Describe the Problem <span id="desc-count">(0/1000)</span></label>
-          <textarea class="input" id="description" name="description" maxlength="1000" placeholder="Explain what happened..."></textarea>
-          <p class="error" data-error-for="description"></p>
-        </div>
-
-        <div class="field">                      <!-- Photo (optional) -->
-          <label class="photo-drop">
-            <input class="visually-hidden" id="photo" name="photo" type="file" accept="image/jpeg,image/png">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
-            <span>Attach a photo (optional) · JPG or PNG, max 5 MB</span>
-          </label>
-          <p class="error" data-error-for="photo"></p>
-          <div class="photo-preview" id="photo-preview" hidden>   <!-- shown after a photo is chosen -->
-            <img id="photo-img" alt="Preview of the selected photo">
-            <button class="btn btn-outline" type="button" id="photo-remove">Remove</button>
-          </div>
-        </div>
-
-        <div class="form-actions">               <!-- the two buttons -->
-          <button class="btn" type="submit">Submit Request</button>
-          <a class="btn btn-outline" href="home.html">Cancel</a>
-        </div>
-      </form>
-    </section>
-
-    <!-- ===== Screen 2: shown after the request is sent ===== -->
-    <section id="done-view" class="card done-card" hidden>
-      <div class="done-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>  <!-- green tick -->
-      <h2>Request Submitted!</h2>
-      <p class="subtitle">Your Request ID</p>
-      <div class="done-code" id="done-code"></div>   <!-- script fills the ID -->
-      <div id="done-status"></div>                   <!-- script fills the status badge -->
-      <div class="done-actions">
-        <a class="btn" id="done-view-link" href="my-requests.html">View This Request</a>
-        <a class="btn btn-outline" href="home.html">Back to Home</a>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading student portal...</span>
       </div>
-    </section>
-
-  </main>
-  <script type="module" src="../js/pages/new-request.js"></script>  <!-- this page's code -->
-</body>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="../index.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-system-dorm-name>DormFix</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><div data-notification-host></div><div class="app-user"><span class="avatar-initial" data-avatar aria-hidden="true"></span><span class="profile-copy"><strong data-user-name></strong><span data-user-room></span></span></div><button class="staff-logout" type="button" data-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Main navigation"><a href="./my-requests.html" data-nav-group="workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/></svg><span>My requests</span></a><a href="./new-request.html" data-nav-group="workspace" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Report a problem</span></a></nav>
+    <main class="narrow">
+      <div id="auth-error" class="form-message" data-auth-error role="alert" hidden></div>
+      <section id="request-form-card" class="content-card" aria-label="Repair request form">
+        <ol class="steps" aria-label="Steps"><li data-step-dot="1">What is broken</li><li data-step-dot="2">Tell us more</li><li data-step-dot="3">Check and send</li></ol>
+        <form id="request-form" class="request-form" novalidate>
+          <div id="form-message" class="form-message" role="alert" aria-live="polite" hidden></div>
+          <div data-step="1">
+            <h1 class="wizard-title" tabindex="-1">What is broken?</h1>
+            <p>Tap the picture that fits best.</p>
+            <fieldset class="problem-choices" aria-describedby="problem-type-error">
+              <legend>Problem type</legend>
+              <label class="problem-option">
+                <input type="radio" name="problemType" value="plumbing" required>
+                <span class="problem-card">
+                  <span class="problem-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M7 4v5a5 5 0 0 0 10 0V4M5 4h4M15 4h4M12 14v2a4 4 0 1 0 8 0v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M20 11v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="problem-copy"><strong>Plumbing</strong><span>Water, taps, pipes or drains</span></span>
+                </span>
+              </label>
+              <label class="problem-option">
+                <input type="radio" name="problemType" value="electrical" required>
+                <span class="problem-card">
+                  <span class="problem-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M13.5 2.8 5.8 13h5.1l-.5 8.2L18.2 11h-5.1l.4-8.2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="problem-copy"><strong>Electrical</strong><span>Lights, fans or power sockets</span></span>
+                </span>
+              </label>
+              <label class="problem-option">
+                <input type="radio" name="problemType" value="furniture" required>
+                <span class="problem-card">
+                  <span class="problem-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M5 12h14v5H5zM7 17v2M17 17v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="problem-copy"><strong>Furniture</strong><span>Beds, desks, chairs or shelves</span></span>
+                </span>
+              </label>
+              <label class="problem-option">
+                <input type="radio" name="problemType" value="appliances" required>
+                <span class="problem-card">
+                  <span class="problem-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="6" y="3.5" width="12" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                      <path d="M6 9h12M9 6.3h.01M9 12.5h.01M9 15.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="problem-copy"><strong>Appliances</strong><span>Fridge, cooker or other equipment</span></span>
+                </span>
+              </label>
+              <label class="problem-option">
+                <input type="radio" name="problemType" value="doors_locks" required>
+                <span class="problem-card">
+                  <span class="problem-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M5 20V4.5a1 1 0 0 1 .8-1l10-2A1 1 0 0 1 17 2.5V20M3 20h18M14 11h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="14" y="13" width="7" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                      <path d="M16 13v-1a1.5 1.5 0 0 1 3 0v1" stroke="currentColor" stroke-width="1.6"/>
+                    </svg>
+                  </span>
+                  <span class="problem-copy"><strong>Doors &amp; locks</strong><span>Door, handle, key or lock issues</span></span>
+                </span>
+              </label>
+              <label class="problem-option">
+                <input type="radio" name="problemType" value="internet_wifi" required>
+                <span class="problem-card">
+                  <span class="problem-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M3.5 9a13 13 0 0 1 17 0M6.5 12a8.5 8.5 0 0 1 11 0M9.5 15a4 4 0 0 1 5 0M12 19h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="problem-copy"><strong>Internet &amp; Wi-Fi</strong><span>Connection or network problems</span></span>
+                </span>
+              </label>
+              <label class="problem-option">
+                <input type="radio" name="problemType" value="heating_air_conditioning" required>
+                <span class="problem-card">
+                  <span class="problem-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M8.5 4.8 12 7l3.5-2.2M8.5 19.2 12 17l3.5 2.2M4.8 12l2.2-3.5L4.8 5M19.2 12 17 15.5l2.2 3.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="problem-copy"><strong>Heating &amp; air conditioning</strong><span>Heating, cooling or ventilation</span></span>
+                </span>
+              </label>
+              <label class="problem-option">
+                <input type="radio" name="problemType" value="other" required>
+                <span class="problem-card">
+                  <span class="problem-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <circle cx="5" cy="12" r="1.4" fill="currentColor"/>
+                      <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+                      <circle cx="19" cy="12" r="1.4" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <span class="problem-copy"><strong>Other</strong><span>Something else that needs attention</span></span>
+                </span>
+              </label>
+            </fieldset>
+            <p id="problem-type-error" class="inline-error" aria-live="polite"></p>
+          </div>
+          <div data-step="2" hidden>
+            <h1 class="wizard-title" tabindex="-1">Tell us more</h1>
+            <div class="form-field">
+              <div class="form-topline"><label for="description">What happened?</label><span id="description-count">0 / 1000</span></div>
+              <div id="quick-phrases" class="chips" aria-label="Quick sentences"></div>
+              <textarea id="description" name="description" minlength="5" maxlength="1000" rows="4" required aria-describedby="description-help description-error"></textarea>
+              <p id="description-help" class="form-help">Tap a sentence above or write your own.</p>
+              <p id="description-error" class="inline-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="room-number">Room number</label>
+              <input id="room-number" name="roomNumber" type="text" maxlength="20" autocomplete="off" required aria-describedby="room-number-error">
+              <p id="room-number-error" class="inline-error" aria-live="polite"></p>
+            </div>
+            <div class="form-field photo-field">
+              <div class="form-topline">
+                <label for="photos">Photos <span class="optional-label">Optional</span></label>
+                <span id="photo-count" aria-live="polite">0 / 5</span>
+              </div>
+              <p id="photo-help" class="form-help">Add up to 5 JPG or PNG photos, maximum 5 MB each.</p>
+              <input id="photos" class="photo-input" name="photos" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple aria-describedby="photo-help photo-error">
+              <label class="photo-picker" for="photos">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Take or choose a photo</strong><small>JPG or PNG · up to 5 MB each</small></span>
+              </label>
+              <div id="photo-preview" class="photo-preview" aria-live="polite" hidden></div>
+              <p id="photo-error" class="inline-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <div data-step="3" hidden>
+            <h1 class="wizard-title" tabindex="-1">Is this correct?</h1>
+            <dl class="review-list">
+              <div><dt>Problem</dt><dd id="review-type"></dd></div>
+              <div><dt>What happened?</dt><dd id="review-description" data-user-content="true"></dd></div>
+              <div><dt>Room number</dt><dd id="review-room" data-user-content="true"></dd></div>
+              <div><dt>Photos</dt><dd id="review-photos"></dd></div>
+            </dl>
+          </div>
+          <div class="form-actions">
+            <a id="cancel-request" class="button" href="./my-requests.html">Cancel</a>
+            <button id="previous-step" class="button" type="button" hidden>Back</button>
+            <button id="next-step" class="button button-primary button-big" type="button">Next</button>
+            <button id="submit-request" class="button button-primary button-big" type="submit" hidden>Send request</button>
+          </div>
+        </form>
+      </section>
+      <section id="confirmation-panel" class="confirmation-card" aria-live="polite" tabindex="-1" hidden>
+          <span class="confirmation-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m6 12.5 4 4L18.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h2>We got your request</h2>
+          <p>Your dorm team has been notified. Next, the manager chooses a technician.</p>
+          <strong id="confirmation-code" class="confirmation-code"></strong>
+          <span class="status-badge status-submitted"><span class="status-dot" aria-hidden="true"></span>Received</span>
+          <div id="confirmation-photos" class="confirmation-photos" hidden></div>
+          <div class="confirmation-actions">
+            <a id="view-request-link" class="button button-primary" href="#">View this request</a>
+            <a class="button button-secondary" href="./my-requests.html">Back to my requests</a>
+          </div>
+        </section>
+      <p class="student-contact" data-system-contact hidden></p>
+    </main>
+  </body>
 </html>

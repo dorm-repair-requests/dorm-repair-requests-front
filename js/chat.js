@@ -1,74 +1,253 @@
-// chat.js: the "Chat with Staff" box. It checks for new messages every few seconds.
-// The student page and the staff page can both use it.
-import { api } from './api.js';              // talks to the server
-import { POLL } from './config.js';          // how often to check (in config.js)
-import { el, setBusy } from './ui.js';       // small helpers
+import { apiRequest } from "./api.js?v=25";
+import { CHAT_POLL_INTERVAL_MS } from "./config.js?v=25";
+import { formatDate } from "./ui.js?v=25";
 
-const MAX = 500;                             // longest message allowed
+export function initializeRequestChat({ requestId, user, student, requestCode }) {
+  const root = document.querySelector("#request-chat");
+  if (!root || root.dataset.initialized === "true") {
+    return;
+  }
+  root.dataset.initialized = "true";
 
-// "09:30" from a date text.
-function timeOf(iso) {
-  return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-}
+  const messagesElement = root.querySelector("#chat-messages");
+  const form = root.querySelector("#chat-form");
+  const input = root.querySelector("#chat-input");
+  const counter = root.querySelector("#chat-counter");
+  const sendButton = root.querySelector("#chat-send");
+  const feedback = root.querySelector("#chat-feedback");
+  const newMessagesButton = root.querySelector("#chat-new-messages");
+  const title = root.querySelector("#chat-title");
+  const subtitle = root.querySelector("#chat-subtitle");
+  const knownIds = new Set();
+  const isStudent = user.role === "student";
+  let lastMessageId = 0;
+  let refreshTimer;
+  let polling = false;
+  let initialized = false;
+  let sending = false;
 
-// box = the <section> to fill, requestId = which request, myId = the logged-in user's id.
-export function startChat({ box, requestId, myId }) {
-  const list = el('div', { class: 'chat-list', role: 'log', 'aria-live': 'polite' });   // where messages appear
-  const input = el('input', { class: 'input', placeholder: 'Type a message...', 'aria-label': 'Message', maxlength: String(MAX) });
-  const send = el('button', { class: 'btn', type: 'submit', text: 'Send' });
-  const error = el('p', { class: 'error', role: 'alert' });                              // error text
-  const form = el('form', { class: 'chat-form' }, input, send);
+  title.textContent = isStudent ? "Conversation with your dorm team" : student.name;
+  if (!isStudent) {
+    title.dataset.userContent = "true";
+  }
+  subtitle.textContent = isStudent
+    ? `Messages about ${requestCode}`
+    : `${requestCode} · ${student.name}`;
 
-  box.replaceChildren(el('h2', { text: 'Chat with Staff' }), list, error, form,
-    el('p', { class: 'help', text: 'Refreshes every few seconds' }));
-
-  let lastKey = '';                          // remembers the last list so we only redraw when it changed
-
-  // Make one message bubble.
-  function bubble(m) {
-    const mine = m.sender?.id === myId;      // true if I wrote it
-    const who = mine ? 'You' : `${m.sender?.name || 'Staff'}${m.sender?.role ? ' · ' + m.sender.role : ''}`;
-    return el('div', { class: `msg ${mine ? 'msg-mine' : ''}` },
-      el('div', { class: 'msg-meta', text: `${who} · ${timeOf(m.createdAt)}` }),
-      el('div', { class: 'bub', text: m.text }));   // text only, so nobody can sneak in HTML
+  function setFeedback(message, retry) {
+    feedback.replaceChildren();
+    const text = document.createElement("p");
+    text.textContent = message;
+    const retryButton = document.createElement("button");
+    retryButton.className = "button button-secondary";
+    retryButton.type = "button";
+    retryButton.textContent = "Retry";
+    retryButton.addEventListener("click", retry);
+    feedback.append(text, retryButton);
+    feedback.hidden = false;
   }
 
-  // Ask the server for the messages and draw them.
-  async function refresh() {
-    try {
-      const data = await api(`/requests/${requestId}/messages`);
-      const messages = data.items || data.messages || data;
-      const key = `${messages.length}:${messages[messages.length - 1]?.id ?? ''}`;
-      if (key === lastKey) return;           // nothing new: do nothing
-      lastKey = key;
-      const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;   // was the student reading the newest message?
-      list.replaceChildren(...(messages.length
-        ? messages.map(bubble)
-        : [el('p', { class: 'help', text: 'No messages yet. Write to the staff about this request.' })]));
-      if (atBottom) list.scrollTop = list.scrollHeight;   // keep the newest message in view
-    } catch { /* a failed check is ignored; the next one tries again */ }
+  function clearFeedback() {
+    feedback.replaceChildren();
+    feedback.hidden = true;
   }
 
-  // Sending a message.
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();                  // don't reload the page
-    error.textContent = '';
-    const text = input.value.trim();
-    if (!text) { error.textContent = 'Write a message first.'; return; }
-    setBusy(send, true, 'Sending...');
+  function scrollToLatest() {
+    messagesElement.scrollTop = messagesElement.scrollHeight;
+    newMessagesButton.hidden = true;
+  }
+
+  function appendMessage(message, forceScroll = false, fromServerList = false) {
+    const id = Number(message.id);
+    if (knownIds.has(id)) {
+      return;
+    }
+
+    const isNearBottom = messagesElement.scrollHeight
+      - messagesElement.scrollTop
+      - messagesElement.clientHeight < 80;
+    const emptyState = messagesElement.querySelector(".chat-empty");
+    if (emptyState) {
+      emptyState.remove();
+    }
+
+    const item = document.createElement("article");
+    item.className = "chat-message";
+    item.classList.toggle("chat-message-own", Number(message.sender.id) === Number(user.id));
+    const meta = document.createElement("div");
+    meta.className = "chat-message-meta";
+    const name = document.createElement("strong");
+    name.textContent = message.sender.name;
+    name.dataset.userContent = "true";
+    const role = document.createElement("span");
+    role.textContent = message.sender.role === "manager"
+      ? "Manager"
+      : message.sender.role === "technician"
+        ? "Technician"
+        : "Student";
+    const time = document.createElement("time");
+    time.dateTime = message.createdAt;
+    time.dataset.localizedDate = message.createdAt;
+    time.textContent = formatDate(message.createdAt);
+    meta.append(name, role, time);
+    const text = document.createElement("p");
+    text.className = "chat-message-text";
+    text.dataset.userContent = "true";
+    text.textContent = message.text;
+    item.append(meta, text);
+    item.dataset.messageId = String(id);
+    const later = [...messagesElement.querySelectorAll("[data-message-id]")]
+      .find((entry) => Number(entry.dataset.messageId) > id);
+    messagesElement.insertBefore(item, later || null);
+    knownIds.add(id);
+    // Only fetched messages move the cursor, so a reply sent between two checks is not skipped.
+    if (fromServerList) {
+      lastMessageId = Math.max(lastMessageId, id);
+    }
+
+    if (forceScroll || isNearBottom) {
+      scrollToLatest();
+    } else {
+      newMessagesButton.hidden = false;
+    }
+  }
+
+  function showEmptyState() {
+    if (messagesElement.childElementCount > 0) {
+      return;
+    }
+    const empty = document.createElement("p");
+    empty.className = "chat-empty";
+    empty.textContent = "No messages yet. Send a message to start the conversation.";
+    messagesElement.append(empty);
+  }
+
+  async function retryMessages() {
+    if (await loadMessages()) {
+      startPolling();
+    }
+  }
+
+  async function loadMessages() {
+    if (polling) {
+      return false;
+    }
+    polling = true;
     try {
-      await api(`/requests/${requestId}/messages`, { method: 'POST', body: { text } });
-      input.value = '';                      // clear the box
-      lastKey = '';                          // force a redraw
-      await refresh();
-      list.scrollTop = list.scrollHeight;    // show the new message
-    } catch (e) {
-      error.textContent = e.message;         // keep the text so the student can try again
+      const result = await apiRequest(
+        `/requests/${encodeURIComponent(requestId)}/messages?after=${lastMessageId}`
+      );
+      const loadingMessage = messagesElement.querySelector(".chat-loading");
+      if (loadingMessage) {
+        loadingMessage.remove();
+      }
+      result.data.forEach((message) => appendMessage(message, !initialized, true));
+      showEmptyState();
+      initialized = true;
+      clearFeedback();
+      return true;
+    } catch (error) {
+      if (!initialized) {
+        const loadingMessage = messagesElement.querySelector(".chat-loading");
+        if (loadingMessage) {
+          loadingMessage.remove();
+        }
+      }
+      setFeedback(error.message || "Messages could not be loaded.", retryMessages);
+      return false;
     } finally {
-      setBusy(send, false);
+      polling = false;
+    }
+  }
+
+  async function pollMessages() {
+    if (document.hidden || !initialized) {
+      return;
+    }
+    await loadMessages();
+  }
+
+  function stopPolling() {
+    window.clearInterval(refreshTimer);
+    refreshTimer = undefined;
+  }
+
+  function startPolling() {
+    stopPolling();
+    if (!document.hidden && initialized) {
+      refreshTimer = window.setInterval(pollMessages, CHAT_POLL_INTERVAL_MS);
+    }
+  }
+
+  async function sendMessage() {
+    if (sending) {
+      return;
+    }
+    const text = input.value.trim();
+    if (!text || text.length > 500) {
+      setFeedback("Enter a message between 1 and 500 characters.", () => input.focus());
+      return;
+    }
+
+    sending = true;
+    sendButton.disabled = true;
+    input.disabled = true;
+    clearFeedback();
+    try {
+      const message = await apiRequest(
+        `/requests/${encodeURIComponent(requestId)}/messages`,
+        { method: "POST", body: { text } }
+      );
+      input.value = "";
+      counter.textContent = "0 / 500";
+      appendMessage(message, true);
+      clearFeedback();
+    } catch (error) {
+      setFeedback(error.message || "Your message could not be sent.", sendMessage);
+    } finally {
+      sending = false;
+      sendButton.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendMessage();
+  });
+  input.addEventListener("input", () => {
+    counter.textContent = `${input.value.length} / 500`;
+  });
+  input.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Enter"
+      && !event.shiftKey
+      && !event.isComposing
+      && !window.matchMedia("(max-width: 700px)").matches
+    ) {
+      event.preventDefault();
+      sendMessage();
     }
   });
+  newMessagesButton.addEventListener("click", scrollToLatest);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopPolling();
+    } else {
+      pollMessages();
+      startPolling();
+    }
+  });
+  window.addEventListener("pagehide", stopPolling);
+  window.addEventListener("pageshow", () => {
+    pollMessages();
+    startPolling();
+  });
 
-  refresh().then(() => { list.scrollTop = list.scrollHeight; });   // first load: go to the newest message
-  setInterval(() => { if (!document.hidden) refresh(); }, POLL.chat);   // check again every few seconds
+  loadMessages().then((loaded) => {
+    if (loaded) {
+      startPolling();
+    }
+  });
 }

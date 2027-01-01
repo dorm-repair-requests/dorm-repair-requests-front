@@ -1,40 +1,166 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log in · DormFix</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
-    rel="stylesheet"> <!-- loads Inter and Poppins (Poppins replaces Space Grotesk) -->
-  <link rel="stylesheet" href="css/base.css"> <!-- shared colors, buttons, forms -->
-  <link rel="stylesheet" href="css/login.css"> <!-- layout of the login page only -->
-</head>
-
-<body>
-  <main class="auth">
-    <div class="auth-logo" aria-hidden="true">D</div>
-    <h1>Log in to DormFix</h1>
-    <p class="lead">Report a repair and follow it until it is fixed.</p>
-
-    <form id="login-form" novalidate>
-      <p class="error" data-form-error role="alert"></p>
-      <div class="field">
-        <label for="login">Login name</label>
-        <input class="input" id="login" name="login" autocomplete="username" autocapitalize="none">
-        <p class="error" data-error-for="login"></p>
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>Sign in | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="./css/tokens.css?v=25">
+    <link rel="stylesheet" href="./css/components.css?v=25">
+    <link rel="stylesheet" href="./css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="./assets/dormfix-logo.svg">
+    <script type="module" src="./js/theme-manager.js?v=25"></script>
+    <script type="module" src="./js/page-loader.js?v=25"></script>
+    <script type="module" src="./js/pages/login.js?v=25"></script>
+    <script type="module" src="./js/ux.js?v=25"></script>
+    <script type="module" src="./js/effects.js?v=25"></script>
+  </head>
+  <body class="login-page">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Preparing sign in...</span>
       </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input class="input" id="password" name="password" type="password" autocomplete="current-password">
-        <p class="error" data-error-for="password"></p>
-      </div>
-      <button class="btn btn-block" type="submit">Log in</button>
-    </form>
-    <p class="help" style="text-align:center;margin-top:20px">Accounts are given by your dorm manager.</p>
-  </main>
-  <script type="module" src="js/pages/login.js"></script>
-</body>
+    </div>
+    <main class="auth-main df-auth-split">
+      <!-- Left: Architectural Photo Backdrop + Floating Glass Status Showcase -->
+      <section class="login-visual df-auth-aside" aria-label="About DormFix">
+        <img class="df-auth-bg-photo" src="./assets/apartment-hero.jpg" alt="" aria-hidden="true">
 
+        <div class="df-auth-aside-top">
+          <a class="brand-lockup df-aside-brand" href="./index.html">
+            <span class="brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span data-system-dorm-name>DormFix</span>
+          </a>
+          <span class="df-aside-badge">
+            <span class="df-aside-badge-dot" aria-hidden="true"></span>
+            Live Workspace
+          </span>
+        </div>
+
+        <div class="df-auth-aside-body">
+          <h2>Modern maintenance, effortlessly connected.</h2>
+          <p class="df-aside-lead">Report room issues with photos, track live technician progress, and coordinate your entire dorm property from one sleek workspace.</p>
+
+          <div class="df-glass-showcase" aria-hidden="true">
+            <div class="df-glass-card is-float-1">
+              <span class="df-glass-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <div>
+                <strong>Room B-204 &middot; Plumbing Repair</strong>
+                <span>Technician assigned &middot; Arriving at 2:00 PM</span>
+              </div>
+              <span class="df-glass-pill">In progress</span>
+            </div>
+
+            <div class="df-glass-card is-float-2">
+              <span class="df-glass-icon is-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <strong>Real-time status &amp; photo proof</strong>
+                <span>Every update synced for residents and managers</span>
+              </div>
+              <span class="df-glass-pill">Fixed</span>
+            </div>
+
+            <div class="df-glass-card">
+              <span class="df-glass-icon is-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <div>
+                <strong>Direct in-ticket chat</strong>
+                <span>No scattered messages across personal apps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="df-auth-aside-footer">
+          <span>English &amp; Khmer</span>
+          <span>&middot;</span>
+          <span>Role-based workspaces</span>
+          <span>&middot;</span>
+          <span>Tenant isolated</span>
+        </div>
+      </section>
+
+      <!-- Right: Clean Sign-In Panel -->
+      <section class="df-auth-form-col">
+        <div class="auth-top df-auth-topbar">
+          <a class="brand-lockup df-mobile-brand" href="./index.html">
+            <span class="brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBgM" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShineM" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBgM)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShineM)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span data-system-dorm-name>DormFix</span>
+          </a>
+          <a class="df-back-home" href="./index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Back to home</span>
+          </a>
+          <div data-language-host></div>
+        </div>
+
+        <div class="df-auth-card-wrap">
+          <div class="login-card content-card">
+            <div class="df-login-header">
+              <p class="eyebrow">WORKSPACE SIGN IN</p>
+              <h1>Welcome back</h1>
+              <p class="login-description">Enter the login name and password provided by your dorm manager.</p>
+            </div>
+
+            <p id="dorm-loading" class="df-dorm-loading" role="status" aria-live="polite">Loading dorm information...</p>
+            <div id="form-message" class="form-message" role="alert" aria-live="polite" hidden></div>
+
+            <form id="login-form" class="df-login-form" novalidate>
+              <div class="form-field">
+                <label for="login">Login name or email</label>
+                <input id="login" name="login" type="text" placeholder="Enter your login name or email" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="login-error">
+                <p id="login-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="password">Password</label>
+                <div class="password-control df-pw-control">
+                  <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="password-error">
+                  <button id="toggle-password" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/>
+                      <circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7"/>
+                    </svg>
+                    <span>Show</span>
+                  </button>
+                </div>
+                <p id="password-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <button id="submit-button" class="button button-primary login-submit" type="submit" disabled>
+                <span class="button-label">Sign in</span>
+                <span class="button-spinner" aria-hidden="true"></span>
+              </button>
+            </form>
+
+            <div class="df-login-footer">
+              <p class="form-help">Forgot your password? Contact your dorm manager to reset it.</p>
+              <p class="student-contact" data-system-contact hidden></p>
+              <div class="df-platform-switch">
+                <a class="marketing-footer-admin" href="./platform/login.html">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M6 8V6a4 4 0 0 1 8 0v2m-9 0h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <span>Super Admin sign in</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
