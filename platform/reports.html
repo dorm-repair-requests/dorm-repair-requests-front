@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>Platform reports | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/platform-reports.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="staff-page platform-admin-page">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading platform console...</span>
+      </div>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="./dorms.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>DormFix Platform</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><a class="df-icon-btn df-platform-bell" href="./payments.html" title="Pending payment reviews" aria-label="Payment review alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><span class="notification-count" data-platform-pending-badge hidden></span></a><div class="app-user"><span class="avatar-initial" data-platform-avatar aria-hidden="true">A</span><span class="profile-copy"><strong data-platform-admin-name>Platform Admin</strong><span>Platform Admin</span></span></div><button class="staff-logout" type="button" data-platform-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Platform navigation"><a href="./dorms.html" data-nav-group="platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M9 7h2M9 11h2M9 15h2M16 11h4v10M2 21h20"/></svg><span>Dorms &amp; dashboard</span></a><a href="./payments.html" data-nav-group="platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Payment review</span></a><a href="./reports.html" data-nav-group="platform" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Reports</span></a><a href="./plans.html" data-nav-group="platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/></svg><span>Plans &amp; prices</span></a></nav>
+    <main class="platform-main">
+      <section class="df-hero-banner">
+        <div class="df-hero-copy">
+          <span class="df-live-pill"><span class="df-live-dot" aria-hidden="true"></span>Platform Analytics</span>
+          <h1>Platform reports</h1>
+          <p>Analyze approved revenue trends, subscription lifecycle activity, and tenant capacity usage.</p>
+        </div>
+        <div class="df-hero-actions">
+          <button id="platform-reports-refresh" class="button button-secondary df-refresh-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </section>
+
+      <form id="platform-report-filter" class="platform-report-controls">
+        <div class="df-report-presets" role="group" aria-label="Quick date ranges">
+          <button type="button" class="df-preset-btn" data-range-preset="30d">30 days</button>
+          <button type="button" class="df-preset-btn" data-range-preset="3m">3 months</button>
+          <button type="button" class="df-preset-btn is-active" data-range-preset="12m">12 months</button>
+        </div>
+        <div class="df-report-date-inputs">
+          <label for="report-from">From
+            <input id="report-from" name="from" type="date" required>
+          </label>
+          <label for="report-to">To
+            <input id="report-to" name="to" type="date" required>
+          </label>
+          <button class="button button-primary" type="submit">Apply dates</button>
+        </div>
+      </form>
+
+      <div id="platform-report-message" class="form-message" role="alert" aria-live="polite" hidden></div>
+      <div id="platform-report-error-host" hidden></div>
+      <div id="platform-report-loading" class="df-sync-skeleton" role="status" aria-live="polite" hidden>
+        <div class="df-skel-kpis">
+          <div class="df-skel-box"><div class="df-skeleton df-skeleton-line sm"></div><div class="df-skeleton df-skeleton-line lg" style="margin-top:10px"></div></div>
+          <div class="df-skel-box"><div class="df-skeleton df-skeleton-line sm"></div><div class="df-skeleton df-skeleton-line lg" style="margin-top:10px"></div></div>
+          <div class="df-skel-box"><div class="df-skeleton df-skeleton-line sm"></div><div class="df-skeleton df-skeleton-line lg" style="margin-top:10px"></div></div>
+          <div class="df-skel-box"><div class="df-skeleton df-skeleton-line sm"></div><div class="df-skeleton df-skeleton-line lg" style="margin-top:10px"></div></div>
+        </div>
+        <div class="df-skel-table"><div class="df-skeleton df-skeleton-line lg"></div><div class="df-skeleton df-skeleton-line"></div><div class="df-skeleton df-skeleton-line"></div></div>
+      </div>
+
+      <div id="platform-report-content" hidden>
+        <section class="table-card platform-report-section" aria-labelledby="revenue-title">
+          <div class="platform-report-heading">
+            <div>
+              <h2 id="revenue-title">Revenue and payments</h2>
+              <p id="report-date-range" class="form-help"></p>
+            </div>
+            <button class="button button-secondary" type="button" data-report-export="revenue_payments">Export revenue CSV</button>
+          </div>
+          <dl id="revenue-summary" class="df-kpi-grid df-kpi-grid-4"></dl>
+          <div class="df-report-two-col">
+            <div class="platform-report-table df-subtable-card">
+              <h3>Approved revenue by month</h3>
+              <div class="table-scroll">
+                <table class="staff-table">
+                  <thead><tr><th>Month</th><th class="is-num">Approved</th><th class="is-num">Revenue (USD)</th></tr></thead>
+                  <tbody id="monthly-revenue"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="platform-report-table df-subtable-card">
+              <h3>Payments submitted by month</h3>
+              <div class="table-scroll">
+                <table class="staff-table">
+                  <thead><tr><th>Month</th><th>Status</th><th class="is-num">Payments</th></tr></thead>
+                  <tbody id="monthly-payment-statuses"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-card platform-report-section" aria-labelledby="subscription-title">
+          <div class="platform-report-heading">
+            <div>
+              <h2 id="subscription-title">Dorms and subscriptions</h2>
+              <p class="form-help">Current status totals and monthly lifecycle activity within the selected dates.</p>
+            </div>
+            <button class="button button-secondary" type="button" data-report-export="dorm_subscription">Export lifecycle CSV</button>
+          </div>
+          <div class="platform-report-grid">
+            <div class="df-subtable-card">
+              <h3>Dorm status</h3>
+              <dl id="dorm-status-counts" class="df-mini-metrics"></dl>
+            </div>
+            <div class="df-subtable-card">
+              <h3>Subscription status</h3>
+              <dl id="subscription-state-counts" class="df-mini-metrics"></dl>
+            </div>
+          </div>
+          <p id="scheduled-cancellations" class="df-info-banner"></p>
+          <div class="platform-report-table df-subtable-card">
+            <h3>Monthly lifecycle activity</h3>
+            <div class="table-scroll">
+              <table class="staff-table">
+                <thead><tr><th>Month</th><th class="is-num">New dorms</th><th class="is-num">New subscriptions</th><th class="is-num">Expired</th><th class="is-num">Cancelled</th></tr></thead>
+                <tbody id="monthly-lifecycle"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-card platform-report-section" aria-labelledby="usage-title">
+          <div class="platform-report-heading">
+            <div>
+              <h2 id="usage-title">Plan usage by dorm</h2>
+              <p class="form-help">Active resident and technician counts compared against each tenant's current plan limits.</p>
+            </div>
+            <button class="button button-secondary" type="button" data-report-export="plan_usage">Export usage CSV</button>
+          </div>
+          <div class="table-scroll">
+            <table class="staff-table">
+              <thead><tr><th>Dorm</th><th>Dorm status</th><th>Plan</th><th>Subscription</th><th class="is-num">Students</th><th class="is-num">Technicians</th></tr></thead>
+              <tbody id="plan-usage-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="platform-footer">
+      <a class="platform-footer-brand" href="./dorms.html">
+        <img src="../assets/dormfix-logo.svg" alt="">
+        <span>DormFix Platform</span>
+      </a>
+      <nav aria-label="Platform footer navigation">
+        <a href="./dorms.html">Dorms</a>
+        <a href="./payments.html">Payments</a>
+        <a href="./reports.html">Reports</a>
+        <a href="./plans.html">Plans</a>
+        <a href="../settings.html">Settings</a>
+      </nav>
+      <span>Platform Administration</span>
+    </footer>
+  </body>
+</html>
