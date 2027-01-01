@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>System settings | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/settings.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="staff-page" data-role="staff">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading staff workspace...</span>
+      </div>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="../index.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-system-dorm-name>DormFix</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><div data-notification-host></div><div class="app-user"><span class="avatar-initial" data-avatar aria-hidden="true"></span><span class="profile-copy"><strong data-user-name></strong><span data-user-role>Staff</span></span></div><button class="staff-logout" type="button" data-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Main navigation"><a href="./open.html" data-nav-group="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Zm0 6v5m0 3h.01"/></svg><span>Open requests</span></a><a href="./dashboard.html" data-nav-group="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/></svg><span>All requests</span></a><a href="./reports.html" data-nav-group="operations" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg><span>Reports &amp; costs</span></a><a href="./accounts.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Accounts</span></a><a href="./billing.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Plan &amp; billing</span></a></nav>
+    <main>
+          <div id="auth-error" class="form-message" data-auth-error role="alert" hidden></div>
+          <div id="settings-message" class="form-message" role="status" aria-live="polite" hidden></div>
+          <section class="df-hero-banner">
+            <div class="df-hero-copy">
+              <span class="df-live-pill"><span class="df-live-dot" aria-hidden="true"></span>Dorm Configuration</span>
+              <h1>Dorm settings</h1>
+              <p>Configure dorm details, student edit/delete rules, photo upload limits, and bilingual repair categories.</p>
+            </div>
+          </section>
+
+          <section class="table-card manager-panel">
+            <div class="manager-section-heading">
+              <div>
+                <h2>Dorm and request settings</h2>
+                <p>You can change these choices later. Be sure to save when you are done.</p>
+              </div>
+            </div>
+            <form id="system-settings-form" class="df-settings-stack">
+              <section class="settings-group" aria-labelledby="settings-dorm-heading">
+                <div class="settings-group-heading">
+                  <h3 id="settings-dorm-heading">Dorm information</h3>
+                  <p>This information helps users identify and contact your dorm team.</p>
+                </div>
+                <div class="settings-group-grid">
+                  <label>Dorm name<input name="dormName" required maxlength="100" aria-describedby="dorm-name-help"><small id="dorm-name-help" class="settings-help">Shown in the DormFix header.</small></label>
+                  <label>Contact email<input name="contactEmail" type="email" maxlength="254" aria-describedby="contact-email-help"><small id="contact-email-help" class="settings-help">Users can contact the dorm team at this address.</small></label>
+                  <label>Contact phone<input name="contactPhone" type="tel" maxlength="30" aria-describedby="contact-phone-help"><small id="contact-phone-help" class="settings-help">A phone number users can call for help.</small></label>
+                  <label>Default language<select name="defaultLanguage" aria-describedby="default-language-help"><option value="en">English</option><option value="km">Khmer</option></select><small id="default-language-help" class="settings-help">Used for people who have not chosen a language.</small></label>
+                </div>
+              </section>
+              <section class="settings-group" aria-labelledby="settings-permissions-heading">
+                <div class="settings-group-heading">
+                  <h3 id="settings-permissions-heading">What students can change</h3>
+                  <p>Choose how long students can edit or remove their repair requests.</p>
+                </div>
+                <div class="settings-group-grid">
+                  <label>Students can edit requests until<select name="studentEditUntil" aria-describedby="student-edit-help"><option value="Never">Never</option><option value="Submitted">Submitted</option><option value="Assigned">Assigned</option><option value="In progress">In progress</option><option value="Done">Done</option></select><small id="student-edit-help" class="settings-help">For example, “Assigned” lets them edit before work starts. “Never” means students cannot edit.</small></label>
+                  <label>Students can delete requests until<select name="studentDeleteUntil" aria-describedby="student-delete-help"><option value="Never">Never</option><option value="Submitted">Submitted</option><option value="Assigned">Assigned</option><option value="In progress">In progress</option><option value="Done">Done</option></select><small id="student-delete-help" class="settings-help">“Submitted” allows deletion only before staff begins handling the request. “Never” means students cannot delete.</small></label>
+                </div>
+              </section>
+              <section class="settings-group" aria-labelledby="settings-photos-heading">
+                <div class="settings-group-heading">
+                  <h3 id="settings-photos-heading">Photos and updates</h3>
+                  <p>Set limits for photos attached to repair requests and in-app updates.</p>
+                </div>
+                <div class="settings-group-grid">
+                  <label>Photos allowed per request<input name="photoMaxCount" type="number" min="1" max="5" required aria-describedby="photo-count-help"><small id="photo-count-help" class="settings-help">Students can attach JPG or PNG photos to show the problem.</small></label>
+                  <label>Maximum size for each photo (MB)<input name="photoMaxSizeMb" type="number" min="1" max="5" required aria-describedby="photo-size-help"><small id="photo-size-help" class="settings-help">Smaller limits may help users with slower internet connections.</small></label>
+                  <label class="manager-checkbox settings-notifications"><input name="notificationsEnabled" type="checkbox" aria-describedby="notifications-help"> Send in-app repair updates</label>
+                  <p id="notifications-help" class="settings-help settings-notification-help">Turn this off to stop new request assignment, status, and message notifications for everyone.</p>
+                </div>
+              </section>
+              <div class="manager-form-actions"><button class="button button-primary" type="submit">Save settings</button></div>
+            </form>
+          </section>
+
+          <section class="table-card manager-panel">
+            <div class="manager-section-heading"><div><h2>Request categories</h2><p>These are the problem types students can choose. Add or rename a category in English and Khmer. Turning one off hides it from new requests but keeps it on old requests.</p></div></div>
+            <div id="category-list" class="category-editor-list" aria-live="polite"></div>
+            <form id="create-category-form" class="manager-form-grid category-create-form">
+              <h3>Add a category</h3>
+              <label>English name<input name="labelEn" maxlength="80" required></label>
+              <label>Khmer name<input name="labelKm" maxlength="80" required lang="km"></label>
+              <label class="manager-checkbox"><input name="active" type="checkbox" checked> Active</label>
+              <div class="manager-form-actions"><button class="button button-secondary" type="submit">Add category</button></div>
+            </form>
+          </section>
+          <p class="manager-contact" data-system-contact hidden></p>
+        </main>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>Reports & costs | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/reports.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="staff-page" data-role="staff">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading staff workspace...</span>
+      </div>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="../index.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-system-dorm-name>DormFix</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><div data-notification-host></div><div class="app-user"><span class="avatar-initial" data-avatar aria-hidden="true"></span><span class="profile-copy"><strong data-user-name></strong><span data-user-role>Staff</span></span></div><button class="staff-logout" type="button" data-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Main navigation"><a href="./open.html" data-nav-group="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Zm0 6v5m0 3h.01"/></svg><span>Open requests</span></a><a href="./dashboard.html" data-nav-group="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/></svg><span>All requests</span></a><a href="./reports.html" data-nav-group="operations" data-manager-only hidden aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg><span>Reports &amp; costs</span></a><a href="./accounts.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Accounts</span></a><a href="./billing.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Plan &amp; billing</span></a></nav>
+    <main>
+          <div id="auth-error" class="form-message" data-auth-error role="alert" hidden></div>
+          <section class="df-hero-banner">
+            <div class="df-hero-copy">
+              <span class="df-live-pill"><span class="df-live-dot" aria-hidden="true"></span>Financial Analytics</span>
+              <h1>Reports &amp; costs</h1>
+              <p>Approve technician cost reports and track completed maintenance spending by month.</p>
+            </div>
+            <div class="df-hero-actions">
+              <label class="staff-filter" for="report-month">Report month
+                <input id="report-month" type="month" required>
+              </label>
+            </div>
+          </section>
+
+          <section class="table-card report-section" aria-labelledby="pending-title">
+            <div class="report-section-heading">
+              <div><h2 id="pending-title">Cost reports to review</h2><p>Open a request to approve costs or ask the technician to correct them.</p></div>
+              <strong id="pending-count">-</strong>
+            </div>
+            <div id="pending-reviews" class="report-pending-list" aria-live="polite"></div>
+          </section>
+
+          <section class="table-card report-section report-monthly-panel" aria-labelledby="monthly-title">
+            <div class="report-section-heading">
+              <div><h2 id="monthly-title">Monthly repair summary</h2><p>Requests are grouped by their completion date. Costs include only the latest approved report.</p></div>
+            </div>
+            <div id="report-error" class="form-message form-message-error" role="alert" hidden></div>
+            <div id="monthly-summary" class="report-summary-grid" aria-live="polite"></div>
+            <div class="table-card report-problems">
+              <h3>Problems reported</h3>
+              <div id="problem-summary"></div>
+            </div>
+            <div class="table-card report-requests">
+              <h3>Completed requests</h3>
+              <div class="table-scroll">
+                <table class="staff-table">
+                  <thead><tr><th>Request</th><th>Room</th><th>Problem</th><th>Technician</th><th>Completed</th><th>Cost status</th><th>Total</th></tr></thead>
+                  <tbody id="monthly-requests"><tr><td colspan="7">Choose a month to load the report.</td></tr></tbody>
+                </table>
+              </div>
+              <footer class="table-footer">
+                <p id="report-result-count" aria-live="polite"></p>
+                <nav class="table-pagination" aria-label="Monthly report pages">
+                  <button id="previous-report-page" class="button button-secondary" type="button" disabled>Previous</button>
+                  <span id="report-page-indicator" aria-live="polite">Page 1</span>
+                  <button id="next-report-page" class="button button-secondary" type="button" disabled>Next</button>
+                </nav>
+              </footer>
+            </div>
+          </section>
+        </main>
+  </body>
+</html>

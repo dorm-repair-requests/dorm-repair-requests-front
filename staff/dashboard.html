@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>All requests | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/dashboard.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="staff-page" data-role="staff">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading staff workspace...</span>
+      </div>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="../index.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-system-dorm-name>DormFix</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><div data-notification-host></div><div class="app-user"><span class="avatar-initial" data-avatar aria-hidden="true"></span><span class="profile-copy"><strong data-user-name></strong><span data-user-role>Staff</span></span></div><button class="staff-logout" type="button" data-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Main navigation"><a href="./open.html" data-nav-group="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Zm0 6v5m0 3h.01"/></svg><span>Open requests</span></a><a href="./dashboard.html" data-nav-group="operations" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/></svg><span>All requests</span></a><a href="./reports.html" data-nav-group="operations" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg><span>Reports &amp; costs</span></a><a href="./accounts.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Accounts</span></a><a href="./billing.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Plan &amp; billing</span></a></nav>
+    <main>
+      <div id="auth-error" class="form-message" data-auth-error role="alert" hidden></div>
+
+      <section class="df-hero-banner">
+        <div class="df-hero-copy">
+          <span class="df-live-pill"><span class="df-live-dot" aria-hidden="true"></span>Operations Overview</span>
+          <h1>All requests</h1>
+          <p>Monitor live repair pipeline stages, explore the interactive dorm floor map, and filter every ticket.</p>
+        </div>
+        <div class="df-hero-actions">
+          <button id="refresh-requests" class="button button-secondary df-refresh-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Pre-reserved Pipeline Slot (Zero layout shift!) -->
+      <div id="pipeline-slot"></div>
+
+      <!-- Segmented Workspace Switcher: All Requests | Interactive Dorm Map -->
+      <div class="df-section-tabs" role="tablist" aria-label="Dashboard views">
+        <button type="button" class="df-section-tab is-active" role="tab" aria-selected="true" data-dash-tab="requests">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="width:15px;height:15px" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/></svg>
+          <span>All Requests</span>
+          <span class="df-tab-badge" id="dash-tab-req-count">—</span>
+        </button>
+        <button type="button" class="df-section-tab" role="tab" aria-selected="false" data-dash-tab="map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="width:15px;height:15px" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M9 7h2M9 11h2M9 15h2M16 11h4v10M2 21h20"/></svg>
+          <span>Dorm Floor Map</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: REQUESTS WORKSPACE -->
+      <section data-dash-panel="requests">
+        <form id="filters" class="staff-toolbar" role="search">
+          <div class="staff-filter">
+            <label for="search-query">Search requests</label>
+            <input id="search-query" name="q" type="search" placeholder="Room, Request ID, or problem type">
+          </div>
+          <div class="staff-filter">
+            <label for="status-filter">Status</label>
+            <select id="status-filter" name="status">
+              <option value="">All statuses</option>
+              <option value="Submitted">Received</option>
+              <option value="Assigned">Technician chosen</option>
+              <option value="In progress">Being fixed</option>
+              <option value="Done">Fixed</option>
+            </select>
+          </div>
+          <div class="staff-filter">
+            <label for="priority-filter">Priority</label>
+            <select id="priority-filter" name="priority">
+              <option value="">All priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="normal">Normal</option>
+            </select>
+          </div>
+          <div class="staff-filter">
+            <label for="type-filter">Problem type</label>
+            <select id="type-filter" name="problemType">
+              <option value="">All types</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="electrical">Electrical</option>
+              <option value="furniture">Furniture</option>
+              <option value="appliances">Appliances</option>
+              <option value="doors_locks">Doors &amp; locks</option>
+              <option value="internet_wifi">Internet &amp; Wi-Fi</option>
+              <option value="heating_air_conditioning">Heating &amp; air conditioning</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="staff-filter">
+            <label for="assignment-filter">Assignment</label>
+            <select id="assignment-filter" name="assignment">
+              <option value="all">All assignments</option>
+              <option value="assigned">Assigned</option>
+              <option value="unassigned">Unassigned</option>
+            </select>
+          </div>
+          <div class="staff-filter">
+            <label for="date-filter">Date range</label>
+            <select id="date-filter" name="dateRange">
+              <option value="all">All dates</option>
+              <option value="today">Today</option>
+              <option value="7d">Last 7 days</option>
+              <option value="30d">Last 30 days</option>
+            </select>
+          </div>
+          <div class="staff-filter">
+            <label for="sort-filter">Sort by</label>
+            <select id="sort-filter" name="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="updated">Recently updated</option>
+              <option value="priority">Priority</option>
+            </select>
+          </div>
+          <div class="staff-toolbar-actions">
+            <button id="clear-filters" class="button button-secondary" type="button">Reset</button>
+          </div>
+        </form>
+
+        <div id="dash-active-chips" class="df-active-chips" style="margin-bottom: 12px;" hidden></div>
+
+        <nav id="status-chips" class="status-filter-chips" aria-label="Quick status filters">
+          <button type="button" data-quick-status="" aria-pressed="true">All</button>
+          <button type="button" data-quick-status="Submitted" aria-pressed="false">Received</button>
+          <button type="button" data-quick-status="Assigned" aria-pressed="false">Technician chosen</button>
+          <button type="button" data-quick-status="In progress" aria-pressed="false">Being fixed</button>
+          <button type="button" data-quick-status="Done" aria-pressed="false">Fixed</button>
+        </nav>
+
+        <div id="table-error" class="table-state" hidden></div>
+        <section id="request-table-card" class="table-card" aria-label="All repair requests">
+          <div class="table-scroll">
+            <table class="request-table df-clean-table">
+              <thead>
+                <tr>
+                  <th scope="col">Request ID</th>
+                  <th scope="col">Room</th>
+                  <th scope="col">Problem type</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Technician</th>
+                  <th scope="col">Estimated time</th>
+                  <th scope="col">Created</th>
+                  <th scope="col">Updated</th>
+                </tr>
+              </thead>
+              <tbody id="request-rows">
+                <tr><td colspan="9">Loading requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <footer class="table-footer">
+            <p id="result-count" aria-live="polite">Loading requests...</p>
+            <nav class="table-pagination" aria-label="Request pages">
+              <button id="previous-page" class="button button-secondary" type="button" disabled>Previous</button>
+              <span id="page-indicator" aria-live="polite">Page 1</span>
+              <button id="next-page" class="button button-secondary" type="button" disabled>Next</button>
+            </nav>
+          </footer>
+        </section>
+      </section>
+
+      <!-- TAB 2: INTERACTIVE DORM FLOOR MAP -->
+      <section data-dash-panel="map" hidden>
+        <div id="dorm-map-slot"></div>
+      </section>
+    </main>
+  </body>
+</html>
