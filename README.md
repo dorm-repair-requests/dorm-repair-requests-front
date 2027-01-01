@@ -1,15 +1,19 @@
-# DormFix front-end
+# Dependencies (if any local tooling is added)
+node_modules/
 
-Plain HTML, CSS and JavaScript (ES modules).
+# Environment files
+.env
+.env.*
 
-## Run
-ES modules do not work from `file://`. Use VS Code "Live Server" or:
+# Logs
+*.log
 
-    npx serve .
-
-Open `login.html`.
-
-## Mock mode
-`js/config.js` has `USE_MOCK = true`. Test accounts (password `password1`):
-`sophea.chan` (student), `chenda.lim` (manager), `vuthy.sok` (technician).
-Set `USE_MOCK = false` to use the real API at `API_BASE_URL`.
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.swp
+*.swo
