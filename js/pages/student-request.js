@@ -1,178 +1,494 @@
-// student-request.js: the request detail page for a student.
-import { guard } from '../auth.js';          // only logged-in students may enter
-import { api } from '../api.js';             // asks the server for data
-import { POLL } from '../config.js';         // how often to refresh (in config.js)
-import { renderLayout } from '../layout.js'; // draws the sidebar and top bar
-import { el, statusBadge, priorityBadge, formatDate, toast } from '../ui.js';  // small helpers
-import { startChat } from '../chat.js';      // the chat box
+import { registerLoadTask } from "../page-loader.js?v=25";
+import { apiRequest, fetchPrivateImage } from "../api.js?v=25";
+import { guardPage } from "../auth.js?v=25";
+import { initializeRequestChat } from "../chat.js?v=25";
+import { REQUEST_REFRESH_INTERVAL_MS } from "../config.js?v=25";
+import {
+  canStudentDeleteRequest,
+  canStudentEditRequest,
+  getProblemCategories,
+  getSystemSettings
+} from "../system-settings.js?v=25";
+import { setUserDetails } from "../ui.js?v=25";
+import { renderPeople } from "../people.js?v=25";
+import {
+  renderRequestFields,
+  renderRequestHeader,
+  renderRequestHistory,
+  renderRequestNow,
+  renderRequestPhotos,
+  renderRequestProgress
+} from "../request-view.js?v=25";
 
-const id = new URLSearchParams(window.location.search).get('id');   // the number after "?id=" in the address
+const requestId = new URLSearchParams(window.location.search).get("id");
+const loading = document.querySelector("#request-loading");
+const content = document.querySelector("#request-content");
+const errorPanel = document.querySelector("#request-error");
+const editToggle = document.querySelector("#edit-request-toggle");
+const deleteToggle = document.querySelector("#delete-request-toggle");
+const editPanel = document.querySelector("#edit-request-panel");
+const editForm = document.querySelector("#edit-request-form");
+const editRoomNumber = document.querySelector("#edit-room-number");
+const editProblemType = document.querySelector("#edit-problem-type");
+const editDescription = document.querySelector("#edit-description");
+const editPhotosInput = document.querySelector("#edit-photos");
+const existingPhotos = document.querySelector("#edit-existing-photos");
+const newPhotoPreview = document.querySelector("#edit-photo-preview");
+const editMessage = document.querySelector("#edit-request-message");
+const deleteDialog = document.querySelector("#delete-request-dialog");
+const confirmDeleteButton = document.querySelector("#confirm-delete-request");
+let refreshTimer;
+let currentUser;
+let currentRequest;
+let chatInitialized = false;
+let shownPhotoKey = null;
+let connectionLost = false;
+let shownPeopleKey = null;
+let firstRequestRender = true;
+let newPhotos = [];
+let newPhotoUrls = [];
+let existingPhotoUrls = [];
+const allowedPhotoTypes = new Set(["image/jpeg", "image/png"]);
+const megabyte = 1024 * 1024;
 
-const user = await guard(['student']);       // get the logged-in student
-renderLayout(user, 'my');                    // draw the frame, highlight "My Requests"
-
-const $ = (name) => document.getElementById(name);   // short way to find an element by id
-const TYPES = { plumbing: 'Plumbing', electrical: 'Electrical' };
-const STEPS = [['submitted', 'Submitted'], ['assigned', 'Assigned'], ['in_progress', 'In Progress'], ['done', 'Done']];
-const keyOf = (status) => String(status).toLowerCase().replace(/[\s-]+/g, '_');   // "In progress" becomes "in_progress"
-
-let chatStarted = false;                     // the chat must start only once
-let lastSignature = '';                      // remembers what we drew, so we only redraw when something changed
-
-// The four-step progress bar. Steps up to the current one are blue.
-function renderProgress(status) {
-  const current = STEPS.findIndex(([key]) => key === keyOf(status));
-  const bars = STEPS.map(([, label], i) =>
-    el('li', { class: `bar ${i <= current ? 'on' : ''}` }, el('span', { class: 'bar-line' }), label));
-  $('progress').replaceChildren(el('ol', { class: 'bars' }, ...bars));
+function clearNewPhotoPreviews() {
+  newPhotoUrls.forEach((url) => URL.revokeObjectURL(url));
+  newPhotoUrls = [];
 }
 
-// One line of grey text, for example "Technician: Dara Sok".
-const line = (text) => el('p', { class: 'meta-line', text });
-
-// ----- Confirm / reopen / rating (the right column, above the chat) -----
-
-// Send an action to the server, then redraw the page.
-async function act(path, body, okText, buttons) {
-  buttons.forEach((b) => (b.disabled = true));                   // stop double clicks
-  try {
-    await api(`/requests/${id}/${path}`, { method: 'POST', body });   // tell the server
-    toast(okText);                                                    // small message at the bottom
-    lastSignature = '';                                               // force the page to redraw
-    await load();                                                     // get the new data
-  } catch (error) {
-    toast(error.message, 'error');                                    // show what went wrong
-    buttons.forEach((b) => (b.disabled = false));                     // let the student try again
-  }
+function clearExistingPhotoPreviews() {
+  existingPhotoUrls.forEach((url) => URL.revokeObjectURL(url));
+  existingPhotoUrls = [];
 }
 
-// The form with five stars and an optional comment.
-function ratingForm() {
-  let stars = 0;                                                      // how many stars are chosen
-  const starButtons = [1, 2, 3, 4, 5].map((n) => {
-    const button = el('button', { class: 'star', type: 'button', 'aria-label': `${n} star${n > 1 ? 's' : ''}`, 'aria-pressed': 'false', text: '★' });
-    button.addEventListener('click', () => {
-      stars = n;                                                      // remember the choice
-        starButtons.forEach((b, i) => {                                 // for every star:
-        b.classList.toggle('on', i < n);                              // color the first n stars
-        b.setAttribute('aria-pressed', String(i < n));                // tell screen readers which stars are chosen
-      });
+function closeEditPanel() {
+  editPanel.hidden = true;
+  newPhotos = [];
+  clearNewPhotoPreviews();
+  clearExistingPhotoPreviews();
+}
+
+function renderNewPhotoPreviews() {
+  clearNewPhotoPreviews();
+  newPhotoPreview.replaceChildren();
+  newPhotos.forEach((file, index) => {
+    const item = document.createElement("figure");
+    item.className = "photo-preview-item";
+    const image = document.createElement("img");
+    const url = URL.createObjectURL(file);
+    newPhotoUrls.push(url);
+    image.src = url;
+    image.alt = `Preview of ${file.name}`;
+    const remove = document.createElement("button");
+    remove.className = "edit-photo-remove";
+    remove.type = "button";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove ${file.name}`);
+    remove.addEventListener("click", () => {
+      newPhotos.splice(index, 1);
+      renderNewPhotoPreviews();
     });
-    return button;
+    item.append(image, remove);
+    newPhotoPreview.append(item);
   });
-  const comment = el('textarea', { class: 'input', id: 'rating-comment', placeholder: 'Write a comment...', maxlength: '500' });
-  const error = el('p', { class: 'error', role: 'alert' });
-  const submit = el('button', { class: 'btn', type: 'button', text: 'Submit Rating' });
-  submit.addEventListener('click', () => {
-    if (!stars) { error.textContent = 'Please choose 1 to 5 stars.'; return; }   // stars are required
-    act('rating', { stars, comment: comment.value.trim() }, 'Thank you for your rating!', [submit]);
+  newPhotoPreview.hidden = newPhotos.length === 0;
+}
+
+async function renderExistingPhotos(photos) {
+  clearExistingPhotoPreviews();
+  existingPhotos.replaceChildren();
+  if (photos.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "form-help";
+    empty.textContent = "No photos attached.";
+    existingPhotos.append(empty);
+    return;
+  }
+
+  for (const [index, photo] of photos.entries()) {
+    const label = document.createElement("label");
+    label.className = "edit-existing-photo";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = "keepPhotoIds";
+    checkbox.value = String(photo.id);
+    checkbox.checked = true;
+    checkbox.addEventListener("change", () => {
+      const remaining = existingPhotos.querySelectorAll('input[name="keepPhotoIds"]:checked').length;
+      if (remaining + newPhotos.length > getSystemSettings().photoMaxCount) {
+        checkbox.checked = false;
+      }
+      document.querySelector("#edit-photo-error").textContent = "";
+    });
+
+    const preview = document.createElement("span");
+    preview.className = "edit-existing-photo-preview";
+    try {
+      const image = document.createElement("img");
+      image.src = await fetchPrivateImage(photo.url);
+      existingPhotoUrls.push(image.src);
+      image.alt = `Attached photo ${index + 1}`;
+      preview.append(image);
+    } catch {
+      preview.textContent = `Photo ${index + 1}`;
+    }
+    const caption = document.createElement("span");
+    caption.textContent = `Photo ${index + 1}`;
+    label.append(checkbox, preview, caption);
+    existingPhotos.append(label);
+  }
+}
+
+async function populateEditForm(request) {
+  editForm.reset();
+  editRoomNumber.value = request.roomNumber;
+  renderProblemTypeOptions(request);
+  editDescription.value = request.description;
+  editPhotosInput.value = "";
+  newPhotos = [];
+  clearNewPhotoPreviews();
+  newPhotoPreview.replaceChildren();
+  newPhotoPreview.hidden = true;
+  document.querySelector("#edit-photo-error").textContent = "";
+  document.querySelector("#edit-room-error").textContent = "";
+  document.querySelector("#edit-problem-error").textContent = "";
+  document.querySelector("#edit-description-error").textContent = "";
+  editMessage.hidden = true;
+  await renderExistingPhotos(request.photos);
+}
+
+function renderProblemTypeOptions(request) {
+  const categories = getProblemCategories(true);
+  if (!categories.some((category) => category.key === request.problemType)) {
+    categories.push({
+      key: request.problemType,
+      labelEn: request.problemTypeLabels?.en || request.problemType,
+      labelKm: request.problemTypeLabels?.km || request.problemType,
+      active: false
+    });
+  }
+  editProblemType.replaceChildren(new Option("Choose a problem type", ""));
+  categories
+    .filter((category) => category.active || category.key === request.problemType)
+    .forEach((category) => {
+      const option = new Option(category.labelEn, category.key);
+      option.disabled = !category.active && category.key !== request.problemType;
+      editProblemType.add(option);
+    });
+  editProblemType.value = request.problemType;
+}
+
+function keptPhotoIds() {
+  return Array.from(
+    existingPhotos.querySelectorAll('input[name="keepPhotoIds"]:checked'),
+    (checkbox) => checkbox.value
+  );
+}
+
+function validateEditForm() {
+  const roomError = document.querySelector("#edit-room-error");
+  const problemError = document.querySelector("#edit-problem-error");
+  const descriptionError = document.querySelector("#edit-description-error");
+  const photoError = document.querySelector("#edit-photo-error");
+  roomError.textContent = "";
+  problemError.textContent = "";
+  descriptionError.textContent = "";
+  photoError.textContent = "";
+  editMessage.hidden = true;
+
+  let valid = true;
+  if (!editRoomNumber.value.trim()) {
+    roomError.textContent = "Enter your room number.";
+    valid = false;
+  }
+  if (!getProblemCategories().some((category) => category.key === editProblemType.value)
+    && editProblemType.value !== currentRequest?.problemType) {
+    problemError.textContent = "Choose a problem type.";
+    valid = false;
+  }
+  const description = editDescription.value.trim();
+  if (description.length < 5 || description.length > 1000) {
+    descriptionError.textContent = "Description must be between 5 and 1000 characters.";
+    valid = false;
+  }
+  const keptCount = keptPhotoIds().length;
+  const settings = getSystemSettings();
+  const photosAreValid = newPhotos.length + keptCount <= settings.photoMaxCount
+    && newPhotos.every((file) =>
+      file.size <= settings.photoMaxSizeMb * megabyte
+      && (allowedPhotoTypes.has(file.type) || /\.(jpe?g|png)$/i.test(file.name))
+    );
+  if (!photosAreValid) {
+    photoError.textContent = `Choose up to ${settings.photoMaxCount} JPG or PNG photos, each ${settings.photoMaxSizeMb} MB or smaller.`;
+    valid = false;
+  }
+  if (!valid) {
+    editMessage.textContent = "Please check the highlighted fields.";
+    editMessage.hidden = false;
+  }
+  return valid;
+}
+
+function setEditLoading(loading) {
+  editForm.querySelectorAll("input, select, textarea, button").forEach((control) => {
+    control.disabled = loading;
   });
-  return el('section', { class: 'card' },
-    el('h2', { text: 'Rate the repair' }),
-    el('div', { class: 'stars' }, ...starButtons),
-    el('label', { for: 'rating-comment', text: 'Feedback (optional)' }),
-    comment, error, submit);
+  document.querySelector("#save-edit-request").textContent =
+    loading ? "Saving..." : "Save changes";
 }
 
-// Draw the cards above the chat, depending on the request.
-function renderActions(r) {
-  const cards = [];
-  const done = keyOf(r.status) === 'done';
-
-  if (r.reopened && !done) {                                          // after "Reopen Request"
-    cards.push(el('section', { class: 'card notice' },
-      el('h2', { text: 'Request reopened' }),
-      el('p', { class: 'meta-line', text: 'It is back on the open list. Staff were notified.' })));
+function addNewPhotos(files) {
+  const additions = Array.from(files);
+  editPhotosInput.value = "";
+  if (additions.length === 0) {
+    return;
   }
 
-  if (done && !r.confirmedByStudent) {                                // finished, waiting for the student
-    const confirm = el('button', { class: 'btn btn-green', type: 'button', text: 'Confirm Repair' });
-    const reopen = el('button', { class: 'btn btn-outline', type: 'button', text: 'Reopen Request' });
-    confirm.addEventListener('click', () => act('confirm', undefined, 'Thank you! The repair is confirmed.', [confirm, reopen]));
-    reopen.addEventListener('click', () => act('reopen', undefined, 'Request reopened. Staff were notified.', [confirm, reopen]));
-    cards.push(el('section', { class: 'card' },
-      el('h2', { text: 'Is the problem fixed?' }),
-      el('div', { class: 'stack' }, confirm, reopen)));
+  const keptCount = keptPhotoIds().length;
+  const photoError = document.querySelector("#edit-photo-error");
+  const settings = getSystemSettings();
+  if (keptCount + newPhotos.length + additions.length > settings.photoMaxCount) {
+    photoError.textContent = `Choose no more than ${settings.photoMaxCount} photos.`;
+    return;
+  }
+  if (additions.some((file) => file.size > settings.photoMaxSizeMb * megabyte)) {
+    photoError.textContent = `Each photo must be ${settings.photoMaxSizeMb} MB or smaller.`;
+    return;
+  }
+  if (additions.some((file) =>
+    !allowedPhotoTypes.has(file.type) && !/\.(jpe?g|png)$/i.test(file.name)
+  )) {
+    photoError.textContent = "Choose JPG or PNG photos only.";
+    return;
   }
 
-  if (done && r.confirmedByStudent) {                                 // confirmed: rate it, or show the rating
-    cards.push(r.rating
-      ? el('section', { class: 'card' },
-          el('h2', { text: 'Your rating' }),
-          el('p', { class: 'rated', text: '★'.repeat(r.rating.stars) + '☆'.repeat(5 - r.rating.stars) }),
-          r.rating.comment ? el('p', { class: 'meta-line', text: r.rating.comment }) : null)
-      : ratingForm());
-  }
-
-  $('actions').replaceChildren(...cards);                             // put the cards on the page
+  photoError.textContent = "";
+  newPhotos = [...newPhotos, ...additions];
+  renderNewPhotoPreviews();
 }
 
-// Draw the whole request.
-function render(r) {
-  document.title = `${r.code} · DormFix`;                         // the browser tab
-  $('title').textContent = `#${r.code} · ${TYPES[r.problemType] || r.problemType} issue`;
-  $('subtitle').textContent = `Room ${r.roomNumber} · Submitted ${formatDate(r.createdAt)}`;
-  $('badges').replaceChildren(...[statusBadge(r.status), priorityBadge(r.priority)].filter(Boolean));   // the status badge + a red Urgent badge (only if there is one)
+function showRequestError(error) {
+  loading.hidden = true;
+  content.hidden = true;
+  errorPanel.hidden = false;
+  errorPanel.replaceChildren();
 
-  renderProgress(r.status);
-
-  // Left top: the details card.
-  const details = [
-    el('h2', { text: 'Request Details' }),
-    el('p', { text: r.description || '' }),
-  ];
-  if (r.photoUrl) details.push(el('img', { class: 'req-photo', src: r.photoUrl, alt: 'Photo of the problem' }));  // the photo, if there is one
-  details.push(line(`Technician: ${r.technician?.name || 'Not assigned yet'}`));
-  details.push(line(`Estimated: ${r.estimatedAt ? formatDate(r.estimatedAt) : 'Not set yet'}`));
-  $('details').replaceChildren(...details);
-
-  // Left bottom: the history, oldest first.
-  const history = [...(r.history || [])].sort((a, b) => new Date(a.at) - new Date(b.at));
-  $('history').replaceChildren(
-    el('h2', { text: 'Status History' }),
-    el('ul', { class: 'history-list' },
-      ...history.map((h) => el('li', { text: `${h.status} · ${h.by || ''} · ${formatDate(h.at)}` }))));
-
-  renderActions(r);                        // confirm / reopen / rating cards
-
-  $('state').replaceChildren();            // remove "Loading..."
-  $('detail').hidden = false;              // show the page
-
-  if (!chatStarted) {                      // start the chat once
-    chatStarted = true;
-    startChat({ box: $('chat'), requestId: id, myId: user.id });
+  const message = document.createElement("p");
+  message.className = "state-title";
+  message.textContent = error.status === 403
+    ? "You cannot open this request."
+    : error.message || "We could not load this request.";
+  errorPanel.append(message);
+  if (error.status !== 403) {
+    const retry = document.createElement("button");
+    retry.className = "button button-secondary";
+    retry.type = "button";
+    retry.textContent = "Retry";
+    retry.addEventListener("click", () => loadRequest());
+    errorPanel.append(retry);
   }
 }
 
-// Show a message when the request cannot be loaded.
-function showError(error) {
-  const missing = error.status === 404 || error.status === 403;
-  const retry = el('button', { class: 'btn', type: 'button', text: 'Retry' });
-  retry.addEventListener('click', load);
-  $('state').replaceChildren(el('div', { class: 'state' },
-    el('p', { text: missing ? 'This request was not found.' : error.message }),
-    missing ? null : retry));
+function showMessage(text, isError = false) {
+  const message = document.querySelector("#request-message");
+  message.textContent = text;
+  message.hidden = !text;
+  message.classList.toggle("form-message-error", isError && Boolean(text));
+  message.classList.toggle("form-message-success", !isError && Boolean(text));
 }
 
-// Get the request from the server and draw it.
-async function load() {
+function stopRefresh() {
+  window.clearInterval(refreshTimer);
+  refreshTimer = undefined;
+}
+
+function startRefresh() {
+  stopRefresh();
+  if (!document.hidden) {
+    refreshTimer = window.setInterval(loadRequest, REQUEST_REFRESH_INTERVAL_MS);
+  }
+}
+
+function initializeEditControls() {
+  editToggle.addEventListener("click", async () => {
+    if (!currentRequest || !canStudentEditRequest(currentRequest.status)) {
+      return;
+    }
+    if (!editPanel.hidden) {
+      closeEditPanel();
+      return;
+    }
+    editPanel.hidden = false;
+    await populateEditForm(currentRequest);
+    editRoomNumber.focus();
+  });
+
+  document.querySelector("#cancel-edit-request").addEventListener("click", closeEditPanel);
+  editPhotosInput.addEventListener("change", () => addNewPhotos(editPhotosInput.files));
+
+  editForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentRequest || !validateEditForm()) {
+      return;
+    }
+
+    const body = new FormData();
+    body.set("roomNumber", editRoomNumber.value.trim());
+    body.set("problemType", editProblemType.value);
+    body.set("description", editDescription.value.trim());
+    keptPhotoIds().forEach((id) => body.append("keepPhotoIds", id));
+    newPhotos.forEach((file) => body.append("photos", file, file.name));
+
+    setEditLoading(true);
+    try {
+      await apiRequest(`/requests/${encodeURIComponent(requestId)}`, {
+        method: "PATCH",
+        body
+      });
+      closeEditPanel();
+      showMessage("Request updated.");
+      await loadRequest();
+    } catch (error) {
+      editMessage.textContent = error.message || "The request could not be updated.";
+      editMessage.hidden = false;
+    } finally {
+      setEditLoading(false);
+    }
+  });
+
+  deleteToggle.addEventListener("click", () => {
+    if (currentRequest && canStudentDeleteRequest(currentRequest.status)) {
+      deleteDialog.showModal();
+    }
+  });
+
+  confirmDeleteButton.addEventListener("click", async (event) => {
+    event.preventDefault();
+    if (!currentRequest || !canStudentDeleteRequest(currentRequest.status)) {
+      deleteDialog.close();
+      return;
+    }
+    confirmDeleteButton.disabled = true;
+    confirmDeleteButton.textContent = "Deleting...";
+    try {
+      await apiRequest(`/requests/${encodeURIComponent(requestId)}`, {
+        method: "DELETE"
+      });
+      window.location.replace("./my-requests.html?deleted=1");
+    } catch (error) {
+      deleteDialog.close();
+      showMessage(error.message || "The request could not be deleted.", true);
+    } finally {
+      confirmDeleteButton.disabled = false;
+      confirmDeleteButton.textContent = "Delete request";
+    }
+  });
+}
+
+async function loadRequest() {
+  const keepExistingContent = !content.hidden;
+  loading.hidden = keepExistingContent;
+  if (!keepExistingContent) {
+    content.hidden = true;
+  }
+  errorPanel.hidden = true;
   try {
-    const data = await api(`/requests/${encodeURIComponent(id)}`);
-    const r = data.request || data;
-    const signature = JSON.stringify([r.status, r.technician?.name, r.estimatedAt, r.history?.length, r.confirmedByStudent, r.rating?.stars, r.reopened]);
-    if (signature !== lastSignature) {     // redraw only when something changed
-      lastSignature = signature;
-      render(r);
+    if (!requestId || !/^\d+$/.test(requestId)) {
+      throw new Error("This request link is not valid.");
+    }
+    const request = await apiRequest(`/requests/${encodeURIComponent(requestId)}`);
+    currentRequest = request;
+    renderRequestHeader(document.querySelector("#request-header"), request);
+    renderRequestNow(document.querySelector("#request-now"), request, "student");
+    const peopleKey = JSON.stringify([request.student, request.technician, request.roomNumber]);
+    if (peopleKey !== shownPeopleKey) {
+      const isSelf = Number(request.student?.id ?? currentUser.id) === Number(currentUser.id);
+      renderPeople(
+        document.querySelector("#request-people"),
+        isSelf ? { ...currentUser, ...request.student } : request.student,
+        request.technician,
+        request.roomNumber
+      );
+      shownPeopleKey = peopleKey;
+    }
+    renderRequestProgress(document.querySelector("#request-progress"), request.status);
+    renderRequestFields(document.querySelector("#request-fields"), request, false);
+    document.querySelector("#request-description").textContent = request.description;
+    renderRequestHistory(document.querySelector("#request-history"), request.history);
+    const photoKey = JSON.stringify(request.photos);
+    if (photoKey !== shownPhotoKey) {
+      const photoContainer = document.querySelector("#request-photos");
+      await renderRequestPhotos(photoContainer, request.photos);
+      shownPhotoKey = photoContainer.querySelector(".detail-photo-error") ? null : photoKey;
+    }
+    editToggle.hidden = !canStudentEditRequest(request.status);
+    deleteToggle.hidden = !canStudentDeleteRequest(request.status);
+    if (!canStudentEditRequest(request.status) && !editPanel.hidden) {
+      closeEditPanel();
+      showMessage("Editing is no longer allowed for this request.", true);
+    }
+    if (!chatInitialized) {
+      initializeRequestChat({
+        requestId,
+        user: currentUser,
+        student: request.student,
+        requestCode: request.code
+      });
+      chatInitialized = true;
+    }
+
+    loading.hidden = true;
+    content.hidden = false;
+    if (firstRequestRender) {
+      const progress = document.querySelector("#request-progress");
+      const history = document.querySelector("#request-history");
+      progress.classList.add("is-first-render");
+      history.classList.add("is-first-render");
+      window.setTimeout(() => {
+        progress.classList.remove("is-first-render");
+        history.classList.remove("is-first-render");
+      }, 750);
+      firstRequestRender = false;
+    }
+    if (connectionLost) {
+      connectionLost = false;
+      showMessage("");
     }
   } catch (error) {
-    if (!lastSignature) showError(error);  // only show an error if nothing is on the screen yet
+    if (keepExistingContent && ![403, 404].includes(error.status)) {
+      connectionLost = true;
+      showMessage("Could not check for updates. We will try again.", true);
+    } else {
+      showRequestError(error);
+    }
   }
 }
 
-if (!id) {
-  showError({ status: 404 });              // no ?id= in the address
-} else {
-  $('state').replaceChildren(el('div', { class: 'state', text: 'Loading...' }));
-  await load();                            // first load
-  setInterval(() => { if (!document.hidden) load(); }, POLL.request);   // check again every few seconds
+async function initialize() {
+  const finishLoad = registerLoadTask("student-request", 6500);
+  try {
+    currentUser = await guardPage(["student"]);
+    if (!currentUser) return;
+    setUserDetails(currentUser);
+    initializeEditControls();
+    await loadRequest();
+    startRefresh();
+  } finally {
+    finishLoad();
+  }
 }
+
+window.addEventListener("pagehide", () => {
+  clearNewPhotoPreviews();
+  clearExistingPhotoPreviews();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopRefresh();
+  } else {
+    startRefresh();
+  }
+});
+
+initialize();

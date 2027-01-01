@@ -1,14 +1,11 @@
-// All settings live here, so switching to the hosted API changes one line (FE-14).
-export const API_BASE_URL = 'http://localhost:3000/api';
+const protocol = window.location.protocol === "https:" ? "https:" : "http:";
+// To use another API address, add <meta name="dormfix-api" content="https://api.example.com"> to the pages.
+const apiOrigin = document.querySelector('meta[name="dormfix-api"]')?.content
+  || `${protocol}//${window.location.hostname}:3000`;
 
-// true  = use sample data from js/mock.js (no back-end needed)
-// false = call the real API
-export const USE_MOCK = true;
-
-// Polling intervals in milliseconds
-export const POLL = {
-  notifications: 20000, // FE-41: 15 to 30 seconds
-  request: 20000,       // FE-74: 15 to 30 seconds
-  chat: 4000,           // FE-82: 3 to 5 seconds
-  staffList: 45000,     // FE-106: 30 to 60 seconds
-};
+export const APP_BASE_PATH = new URL("../", import.meta.url).pathname;
+export const API_ORIGIN = apiOrigin;
+export const API_BASE_URL = `${apiOrigin}/api`;
+export const CHAT_POLL_INTERVAL_MS = 4000;
+export const NOTIFICATION_POLL_INTERVAL_MS = 20000;
+export const REQUEST_REFRESH_INTERVAL_MS = 20000;
