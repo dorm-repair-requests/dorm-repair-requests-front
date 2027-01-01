@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>Manage request | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/staff-request.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="staff-page" data-role="staff">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading staff workspace...</span>
+      </div>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="../index.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-system-dorm-name>DormFix</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><div data-notification-host></div><div class="app-user"><span class="avatar-initial" data-avatar aria-hidden="true"></span><span class="profile-copy"><strong data-user-name></strong><span data-user-role>Staff</span></span></div><button class="staff-logout" type="button" data-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Main navigation"><a href="./open.html" data-nav-group="operations" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Zm0 6v5m0 3h.01"/></svg><span>Open requests</span></a><a href="./dashboard.html" data-nav-group="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/></svg><span>All requests</span></a><a href="./reports.html" data-nav-group="operations" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg><span>Reports &amp; costs</span></a><a href="./accounts.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Accounts</span></a><a href="./billing.html" data-nav-group="management" data-manager-only hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Plan &amp; billing</span></a></nav>
+    <main>
+          <div id="auth-error" class="form-message" data-auth-error role="alert" hidden></div>
+          <a class="detail-back-link" href="./open.html">← Back to open requests</a>
+          <div id="request-message" class="form-message" role="alert" aria-live="polite" hidden></div>
+          <div id="request-loading" class="table-card request-loading" role="status">Loading request...</div>
+          <div id="request-error" class="state-card error-state" role="alert" hidden></div>
+
+          <section id="request-content" class="staff-request-layout" hidden>
+            <div class="staff-request-primary">
+              <article class="table-card staff-request-card">
+                <header id="request-header" class="request-detail-header"></header>
+                <div id="request-now" class="now-box" aria-live="polite"></div>
+                <section id="request-people" class="people" aria-label="People on this job"></section>
+                <div id="request-progress" class="request-progress"></div>
+                <div id="request-fields" class="detail-fields"></div>
+                <section class="detail-section">
+                  <h2>Problem details</h2>
+                  <p id="request-description" class="detail-description"></p>
+                </section>
+                <section class="detail-section">
+                  <h2>Photos</h2>
+                  <div id="request-photos"></div>
+                </section>
+              </article>
+              <section id="request-chat" class="table-card request-chat" aria-labelledby="chat-title">
+                <header class="chat-header">
+                  <div>
+                    <h2 id="chat-title">Conversation</h2>
+                    <p id="chat-subtitle"></p>
+                  </div>
+                </header>
+                <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+                  <p class="chat-loading" role="status">Loading messages...</p>
+                </div>
+                <button id="chat-new-messages" class="chat-new-messages" type="button" hidden>New messages</button>
+                <div id="chat-feedback" class="chat-feedback" role="alert" hidden></div>
+                <form id="chat-form" class="chat-form">
+                  <label for="chat-input">Message</label>
+                  <textarea id="chat-input" name="text" rows="3" maxlength="500" required></textarea>
+                  <div class="chat-form-footer">
+                    <span id="chat-counter" aria-live="polite">0 / 500</span>
+                    <button id="chat-send" class="button button-primary" type="submit">Send message</button>
+                  </div>
+                </form>
+              </section>
+              <article class="table-card detail-history-card"><details class="history"><summary>Status history</summary><div id="request-history"></div></details></article>
+              <article class="table-card detail-history-card">
+                <h2>Repair costs</h2>
+                <p class="action-help">Technicians submit labor and itemized materials before marking work done. Managers review each report.</p>
+                <div id="cost-report-feedback" class="form-message" role="status" hidden></div>
+                <div id="cost-report-history" class="cost-report-history" aria-live="polite"></div>
+                <form id="cost-report-form" class="action-form cost-report-form" hidden>
+                  <h3 id="cost-report-form-title">Submit repair costs</h3>
+                  <p id="cost-report-form-help" class="action-help"></p>
+                  <div class="action-field">
+                    <label class="action-label" for="cost-currency">Currency</label>
+                    <select id="cost-currency" name="currency" required>
+                      <option value="KHR">KHR - Cambodian riel</option>
+                      <option value="USD">USD - US dollar</option>
+                    </select>
+                  </div>
+                  <div class="action-field">
+                    <label class="action-label" for="cost-labor">Labor charge</label>
+                    <input id="cost-labor" name="laborAmount" type="number" min="0" max="9999999999.99" step="0.01" value="0" required>
+                  </div>
+                  <fieldset class="cost-materials">
+                    <legend>Materials used</legend>
+                    <div id="cost-material-lines"></div>
+                    <button id="add-cost-material" class="button button-secondary" type="button">Add material</button>
+                  </fieldset>
+                  <div class="action-field">
+                    <label class="action-label" for="cost-notes">Notes (optional)</label>
+                    <textarea id="cost-notes" name="notes" rows="3" maxlength="1000"></textarea>
+                  </div>
+                  <button id="submit-cost-report" class="button button-primary" type="submit">Submit costs to manager</button>
+                </form>
+              </article>
+            </div>
+
+            <aside class="staff-request-actions">
+              <section id="manager-actions" class="table-card action-card" hidden>
+                <h2>Manage request</h2>
+                <div class="action-field">
+                  <span class="action-label">Priority</span>
+                  <div class="priority-actions">
+                    <button id="priority-normal" class="button button-secondary" type="button">Normal</button>
+                    <button id="priority-urgent" class="button button-secondary" type="button">Urgent</button>
+                  </div>
+                </div>
+                <form id="assign-form" class="action-form">
+                  <div class="action-field">
+                    <span class="action-label" id="technician-label">Choose a technician</span>
+                    <p class="action-help">Tap a person. “Free” means they have no unfinished repairs.</p>
+                    <div id="technician-cards" class="tech-cards" role="radiogroup" aria-labelledby="technician-label"></div>
+                    <select id="technician-select" name="technicianId" hidden><option value="">Choose a technician</option></select>
+                    <p id="technician-error" class="inline-error" aria-live="polite"></p>
+                  </div>
+                  <div class="action-field">
+                    <label class="action-label" for="estimated-time">When will they come?</label>
+                    <div class="chips"><button class="chip" type="button" data-when="hour">In 1 hour</button><button class="chip" type="button" data-when="afternoon">This afternoon</button><button class="chip" type="button" data-when="tomorrow">Tomorrow 9:00</button></div>
+                    <input id="estimated-time" name="estimatedTime" type="datetime-local" required>
+                  </div>
+                  <button id="assign-button" class="button button-primary" type="submit">Assign work</button>
+                </form>
+              </section>
+
+              <section id="status-actions" class="table-card action-card" hidden>
+                <h2>Update status</h2>
+                <p id="status-help" class="action-help"></p>
+                <button id="status-button" class="button button-primary" type="button" hidden></button>
+              </section>
+              <a class="button button-secondary staff-back-button" href="./dashboard.html">All requests</a>
+            </aside>
+          </section>
+        </main>
+
+    <dialog id="assign-confirm-dialog" class="confirm-dialog assign-dialog">
+      <form method="dialog">
+        <h2>Assign this work?</h2>
+        <div id="assign-people" class="people"></div>
+        <p class="center"><span>Planned for:</span> <strong id="assign-when"></strong></p>
+        <div class="confirm-dialog-actions">
+          <button class="button" value="cancel">Go back</button>
+          <button id="confirm-assign-button" class="button button-primary" value="confirm">Yes, assign work</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="done-confirm-dialog" class="confirm-dialog">
+      <form method="dialog">
+        <h2>Mark this request as done?</h2>
+        <p>The student will be notified that the repair is complete.</p>
+        <div class="confirm-dialog-actions">
+          <button class="button button-secondary" value="cancel">Keep in progress</button>
+          <button id="confirm-done-button" class="button button-primary" value="confirm">Mark as done</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
