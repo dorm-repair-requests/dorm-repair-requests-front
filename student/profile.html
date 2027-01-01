@@ -1,29 +1,78 @@
-<!DOCTYPE html>                                  <!-- tells the browser this is a modern HTML page -->
-<html lang="en">                                 <!-- the page language is English -->
-<head>                                           <!-- settings the browser needs (not shown on the page) -->
-  <meta charset="utf-8">                         <!-- lets the page show all letters correctly -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page fit a phone screen -->
-  <title>Profile · DormFix</title>               <!-- the text shown on the browser tab -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">  <!-- loads the Inter and Poppins fonts -->
-  <link rel="stylesheet" href="../css/base.css"> <!-- colors, buttons, forms (../ = go up one folder) -->
-  <link rel="stylesheet" href="../css/app.css">  <!-- sidebar and top bar styles -->
-</head>
-<body>                                           <!-- everything you see on the page -->
-  <main id="page">                               <!-- the content area; layout.js moves it under the top bar -->
-    <h1>Profile</h1>                             <!-- the page title -->
-    <p class="subtitle">Your account information.</p>  <!-- grey line under the title -->
+<!doctype html>
+<html lang="en" class="df-loading-lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2563EB">
+    <title>My profile | DormFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
+    <link rel="stylesheet" href="../css/tokens.css?v=25">
+    <link rel="stylesheet" href="../css/components.css?v=25">
+    <link rel="stylesheet" href="../css/pages.css?v=25">
+    <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
+    <script type="module" src="../js/theme-manager.js?v=25"></script>
+    <script type="module" src="../js/page-loader.js?v=25"></script>
+    <script type="module" src="../js/pages/profile.js?v=25"></script>
+    <script type="module" src="../js/ux.js?v=25"></script>
+    <script type="module" src="../js/effects.js?v=25"></script>
+    <script type="module" src="../js/app-shell.js?v=25"></script>
+  </head>
+  <body class="student-page" data-role="student">
+    <div id="df-page-splash" class="df-page-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="df-splash-card">
+        <div class="df-splash-logo-wrap">
+          <span class="df-splash-halo" aria-hidden="true"></span>
+          <span class="df-splash-logo" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfSplashBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfSplashBg)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <strong class="df-splash-brand">DormFix</strong>
+        <div class="df-splash-track" aria-hidden="true"><span class="df-splash-bar"></span></div>
+        <span class="df-splash-status">Loading student portal...</span>
+      </div>
+    </div>
+    <header class="app-bar"><a class="app-brand" href="../index.html"><span class="app-brand-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="dfBrandBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><linearGradient id="dfBrandShine" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#dfBrandBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/><path d="M2 14C2 7.373 7.373 2 14 2H34C40.627 2 46 7.373 46 14V19.5C35 22.5 13 22.5 2 19.5V14Z" fill="url(#dfBrandShine)"/><path d="M12.5 22.8 24 12.6l11.5 10.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 23.8V34a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V23.8" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m19.8 27.8 3.2 3.2 6.6-7" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-system-dorm-name>DormFix</span></a><div class="app-tools"><div data-language-host></div><button class="tool-button" type="button" data-help>Help</button><div data-notification-host></div><div class="app-user"><span class="avatar-initial" data-avatar aria-hidden="true"></span><span class="profile-copy"><strong data-user-name></strong><span data-user-room></span></span></div><button class="staff-logout" type="button" data-logout>Log out</button></div></header>
+    <nav class="app-nav" aria-label="Main navigation"><a href="./my-requests.html" data-nav-group="workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/></svg><span>My requests</span></a><a href="./new-request.html" data-nav-group="workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Report a problem</span></a></nav>
+    <main class="narrow">
+      <div id="auth-error" class="form-message" data-auth-error role="alert" hidden></div>
 
-    <section class="card profile-card">          <!-- a white box -->
-      <dl>                                       <!-- a list of label + value pairs -->
-        <div class="profile-row"><dt>Name</dt><dd id="p-name"></dd></div>        <!-- label "Name"; profile.js fills the value -->
-        <div class="profile-row"><dt>Role</dt><dd id="p-role"></dd></div>        <!-- label "Role" -->
-        <div class="profile-row"><dt>Room</dt><dd id="p-room"></dd></div>        <!-- label "Room" -->
-        <div class="profile-row"><dt>Login name</dt><dd id="p-login"></dd></div> <!-- label "Login name" -->
-      </dl>
-      <button class="btn btn-outline btn-block" id="logout" type="button">Log Out</button>  <!-- the Log Out button -->
-    </section>
-  </main>
-
-  <script type="module" src="../js/pages/profile.js"></script>  <!-- runs this page's code (module = it can import other files) -->
-</body>
+      <section class="df-hero-banner">
+        <div class="df-hero-copy">
+          <span class="df-live-pill"><span class="df-live-dot" aria-hidden="true"></span>Resident Profile</span>
+          <h1>My profile</h1>
+          <p>Keep your contact details and room number up to date with manager approval.</p>
+        </div>
+      </section>
+      <section class="content-card profile-card" aria-labelledby="profile-heading">
+        <div class="profile-card-heading">
+          <div>
+            <h2 id="profile-heading">Profile information</h2>
+            <p>Profile photos update immediately. Name, room, and phone changes take effect after manager approval.</p>
+          </div>
+        </div>
+        <div id="profile-request-status" class="form-message" role="status" aria-live="polite" hidden></div>
+        <form id="profile-form" class="profile-form">
+          <div class="form-field">
+            <label for="profile-name">Full name</label>
+            <input id="profile-name" name="name" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="profile-room">Room number</label>
+            <input id="profile-room" name="roomNumber" maxlength="20" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label for="profile-phone">Phone number</label>
+            <input id="profile-phone" name="phoneNumber" type="tel" maxlength="30" autocomplete="tel">
+          </div>
+          <p class="form-help">Your current profile stays unchanged until a dorm manager approves your request. You can revise a pending request here.</p>
+          <div id="profile-form-message" class="form-message" role="alert" aria-live="polite" hidden></div>
+          <div class="profile-form-actions">
+            <button class="button button-primary" type="submit">Send for approval</button>
+          </div>
+        </form>
+      </section>
+      <p class="student-contact" data-system-contact hidden></p>
+    </main>
+  </body>
 </html>
